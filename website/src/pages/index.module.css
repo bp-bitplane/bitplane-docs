@@ -1,0 +1,5 @@
+.hero { padding: 6rem 0 4rem; text-align: center; background: var(--bp-hero-bg); }
+.title { font-size: clamp(2.25rem, 5vw, 3.75rem); letter-spacing: -0.02em; margin-bottom: 1rem; }
+.subtitle { max-width: 40rem; margin: 0 auto 2rem; font-size: 1.2rem; color: var(--ifm-color-emphasis-700); }
+
+.next { padding: 4rem 0 5rem; text-align: center; border-top: 1px solid var(--ifm-toc-border-color); }

@@ -1,0 +1,12 @@
+.banner { padding: 0.6rem 0; font-size: 0.9rem; }
+.preview { background: var(--ifm-color-warning-contrast-background); color: var(--ifm-color-warning-contrast-foreground); }
+.not-yet { background: var(--ifm-color-emphasis-200); color: var(--ifm-color-emphasis-800); }
+.hero { padding: 4rem 0 3rem; background: var(--bp-hero-bg); }
+.eyebrow { margin-bottom: 0.25rem; }
+.title { font-size: 3rem; margin-bottom: 0.5rem; font-family: var(--ifm-font-family-monospace); }
+.pitch { font-size: 1.35rem; margin-bottom: 0.5rem; }
+.description { max-width: 46rem; color: var(--ifm-color-emphasis-700); margin-bottom: 1.5rem; }
+.sections { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1rem; margin: 3rem 0 4rem; }
+.section { display: block; padding: 1.25rem 1.5rem; border: 1px solid var(--bp-plane-border); border-radius: 10px; background: var(--bp-plane-bg); color: var(--ifm-font-color-base); }
+.section:hover { text-decoration: none; color: var(--ifm-font-color-base); border-color: var(--ifm-color-primary); }
+.section p { margin: 0; color: var(--ifm-color-emphasis-700); }
