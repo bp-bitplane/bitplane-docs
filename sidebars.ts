@@ -9,6 +9,7 @@ const toolSidebar = (tool: string): SidebarsConfig[string] => [
     link: { type: "doc" as const, id: `${tool}/${section}/index` },
     items: [],
   })),
+  `${tool}/glossary`,
 ];
 
 export default {
