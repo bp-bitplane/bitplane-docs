@@ -124,7 +124,7 @@ no colon.
 
 ## Where a member's worktree lands
 
-The path inside the plane directory is derived from the member's source, once,
+The path inside the plane root is derived from the member's source, once,
 at the moment the member is created — never recomputed, so an existing plane
 keeps the layout it was built with.
 

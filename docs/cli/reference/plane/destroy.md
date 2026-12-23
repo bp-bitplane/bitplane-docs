@@ -10,7 +10,7 @@ Everything on this page works as described.
 
 :::
 
-Remove every worktree in a plane and the plane directory with them.
+Remove every worktree in a plane and the plane root with them.
 
 ```
 bp destroy [-p <plane>] [--waive <reason>]... [--no-scripts]
@@ -55,7 +55,7 @@ refusal. Move it back first.
 3. Remove each worktree, deleting its branch where the member is an owned
    project — see [branch deletion](./rm.md#branch-deletion).
 4. Delete `plane.toml`.
-5. Remove the plane directory and everything left in it.
+5. Remove the plane root and everything left in it.
 
 `plane.toml` is the **first thing written** by `create` and the **last thing
 removed** here, so the window in which a plane is visible strictly contains the
@@ -65,8 +65,8 @@ Scripts cannot join the refusal pass: running `docker compose down` and *then*
 refusing over uncommitted work would leave the containers stopped and the plane
 intact.
 
-Anything in the plane directory that no member names — your scratch files, a
-notes file — goes with the directory. The plane directory is yours between
+Anything in the plane root that no member names — your scratch files, a
+notes file — goes with the directory. The plane root is yours between
 `create` and `destroy`, and `destroy` is the end of that.
 
 ## Output

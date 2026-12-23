@@ -20,7 +20,7 @@ bp repair [-p <plane>]
 Four moves break a worktree's link to its repo, and `repair` is the cure for
 all four:
 
-- the **plane directory** moved, by a `mv` you ran rather than a
+- the **plane root** moved, by a `mv` you ran rather than a
   [`bp rename`](./rename.md);
 - a **worktree** moved within the plane;
 - the **project root** behind a member moved;
@@ -65,11 +65,11 @@ Plus the [global flags](../global-flags.md#global-flags).
 
 ## What it does
 
-1. **Scan the plane directory** for worktrees.
+1. **Scan the plane root** for worktrees.
 2. `git worktree repair` on each, one invocation per source repo.
 3. Rewrite `plane.toml`'s member keys to where the worktrees actually are.
 
-`repair` is the **one operation licensed to scan the plane directory**, because
+`repair` is the **one operation licensed to scan the plane root**, because
 it is an explicit request rather than a read. That is what keeps
 [`bp list`](./list.md) and [`bp show`](./show.md) to one directory listing and
 one small file per plane.

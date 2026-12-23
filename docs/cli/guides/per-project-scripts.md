@@ -173,7 +173,7 @@ The full list of eight is on
 [`bp run`](../reference/plane/run.md#environment).
 
 **Persist none of them.** A plane id is mutable by design and the plane
-directory moves with it, so a value written into a file today can be wrong
+root moves with it, so a value written into a file today can be wrong
 tomorrow.
 
 ### Copying an `.env` into a new worktree
