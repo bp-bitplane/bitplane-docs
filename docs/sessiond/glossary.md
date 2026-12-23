@@ -1,4 +1,8 @@
-# sessiond glossary
+---
+title: Sessiond glossary
+---
+
+# Sessiond glossary
 
 Terms that belong to the daemon's own operation. They build on the [protocol's glossary](https://protocol.bitplane.cloud/reference/glossary), which defines **daemon**, **daemon instance**, **daemon restart**, **daemon update**, **module**, **session**, **attachment**, **job**, **agent**, **agent link** and the other core terms.
 
