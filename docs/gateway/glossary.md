@@ -16,7 +16,7 @@ _Avoid_: Embedded gateway
 
 ### On-demand gateway
 
-A local gateway that a client started itself; it exits once no client has used it for a while and no agent on its local instances is busy.
+A local gateway that a client started itself; it exits once no client has used it for a while and no agent on its gateway-run hosts is busy.
 
 _Avoid_: Auto gateway, managed gateway
 
@@ -40,17 +40,11 @@ One host in a host list: its host id and how to reach it.
 
 _Avoid_: Host record, host config
 
-### Local instance
-
-A host on the gateway's own machine whose daemon the gateway starts, with the host id as its [instance name](../sessiond/glossary.md#instance-name), and stops when it exits.
-
-_Avoid_: Local host, localhost, self
-
 ### Gateway-run host
 
-A host whose daemon the gateway installs, starts, restarts and updates; exactly the local instances are.
+A host whose daemon the gateway installs, starts, restarts and updates. The daemon stops when the gateway exits. It is on the gateway's own machine, and its host id is also the daemon's [instance name](../sessiond/glossary.md#instance-name).
 
-_Avoid_: Managed host, provisioned host
+_Avoid_: Local instance, local host, localhost, managed host, provisioned host
 
 ### User-run host
 

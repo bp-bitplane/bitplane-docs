@@ -29,13 +29,13 @@ The gateway refuses connections from web pages, so a client can't run in a brows
 
 ## Two kinds of host
 
-| | Local instance | Remote host |
+| | Gateway-run host | User-run host |
 | --- | --- | --- |
 | Where | The gateway's own machine | Anywhere `ssh` reaches |
 | Who runs the daemon | The gateway installs, starts, restarts and updates it | You do |
 | When the gateway stops | The daemon stops, and its sessions come back with the next start | Nothing changes |
 
-The gateway comes with the daemon version it runs locally. A remote daemon can be a different version, as long as it shares a protocol version with the client: the two agree on one when the client connects, and the gateway isn't involved.
+The gateway comes with the daemon version it runs locally. The daemon on a user-run host can be a different version, as long as it shares a protocol version with the client: the two agree on one when the client connects, and the gateway isn't involved.
 
 ## Remote and local gateways
 
@@ -43,7 +43,7 @@ The gateway comes with the daemon version it runs locally. A remote daemon can b
 | --- | --- | --- |
 | Where | A server | The client's own machine |
 | Who starts it | You run `bpg-server` | The Command Center, when it needs one |
-| How long it runs | Until you stop it | About five minutes after its last client disconnects, or longer while an agent on a local instance is busy |
+| How long it runs | Until you stop it | About five minutes after its last client disconnects, or longer while an agent on a gateway-run host is busy |
 | Who connects | Any client that can reach the server | Mostly the Command Center |
 | Good for | Automations, bots, several machines sharing the same hosts | Working on your own machine without any setup |
 
