@@ -65,12 +65,12 @@ export default function Home() {
           visual={<RolesDiagram />}
         >
           <p>
-            A <strong>daemon</strong> runs on a host (one OS account on a machine, VM or container)
-            and owns that host's planes, sessions and agents. Every host has exactly one.
+            A <strong>daemon</strong> runs on a host, such as your laptop, a server or a container,
+            and owns its sessions and agents. Every host has exactly one.
           </p>
           <p>
-            A <strong>gateway</strong> gives clients one endpoint for many hosts: it reaches each
-            over ssh and relays the connection to that host's daemon without reading it.
+            A <strong>gateway</strong> gives clients one endpoint for many hosts: it reaches remote
+            ones over ssh and relays the connection to each host's daemon without reading it.
           </p>
           <p>
             A <strong>client</strong>, such as the Command Center, talks to daemons through the

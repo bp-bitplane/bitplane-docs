@@ -9,6 +9,7 @@ const toolSidebar = (tool: string): SidebarsConfig[string] => [
     link: { type: "doc" as const, id: `${tool}/${section}/index` },
     items: [],
   })),
+  `${tool}/glossary`,
 ];
 
 export default {
@@ -28,6 +29,7 @@ export default {
         "architecture/hosts-and-planes",
         "architecture/sessions",
         "architecture/gateways-and-routing",
+        "architecture/authentication",
         { type: "link", label: "Protocol", href: "https://protocol.bitplane.cloud" },
       ],
     },
