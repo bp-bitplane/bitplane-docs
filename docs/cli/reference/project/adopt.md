@@ -63,7 +63,7 @@ later.
 Plus the [global flags](../global-flags.md#global-flags).
 
 A name is a `/`-separated path of segments, so `--name acme/codestyle` is a
-legal name and a nested project directory. **The default is still the last
+legal name and a nested project root. **The default is still the last
 segment**, and the asymmetry with
 [`bp project add`](./add.md#flags) — which takes a URL's whole path — is the
 same rule seen twice: a forge path is a namespace everyone who clones the repo

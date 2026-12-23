@@ -103,7 +103,7 @@ bp-a3f9c2e1  ~/planes/bp-a3f9c2e1
   @docs  feat-login  removed  acme/docs (branch deleted)
 ```
 
-A member whose worktree was already gone converges silently:
+A member whose worktree and git's record of it were both already gone converges:
 
 ```
 $ bp rm @docs
@@ -113,6 +113,10 @@ bp-a3f9c2e1  ~/planes/bp-a3f9c2e1
 
   @docs  -  already gone  -
 ```
+
+If only the directory is gone, git still records the worktree and an owned
+project's branch is still there. `rm` then removes both and reports `removed`, or
+refuses if the branch has commits that are not on `origin`.
 
 ## Examples
 
@@ -181,4 +185,4 @@ The waiver is echoed, so a forced removal is visible in a transcript.
 
 - [Refusals and waivers](../refusals-and-waivers.md) — the five reasons and their wording
 - [`bp destroy`](./destroy.md) — the same rules, for the whole plane
-- [`bp project rm`](../project/rm.md) — removing a **project**
+- [`bp project rm`](../project/rm.md) — removing a **project**; not built yet

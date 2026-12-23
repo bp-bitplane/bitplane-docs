@@ -28,8 +28,8 @@ Two forms, and they cannot be confused with one another:
 | `@<name>` | `@api` | a [project](./project.md) you registered |
 | a path | `~/projects/bitplane` | an [ad-hoc member](#ad-hoc-members) |
 
-A project name can contain neither `@` nor `/`, so anything that is not a
-project name is read as a path. A path may be relative, absolute or start with
+The `@` is what tells them apart: a project name may contain `/`, so
+`@acme/api` is a project and `acme/api` is a path. A path may be relative, absolute or start with
 `~`; bitplane canonicalises it, following symlinks, and the **absolute** result
 is what the plane records.
 
@@ -42,7 +42,8 @@ Three distinctions that catch people out.
 
 **A member is not its worktree's path.** `bp rm acme/api` does not work;
 `bp rm @api` does. The path is where the worktree happens to live today, and
-[`bp repair`](../reference/plane/repair.md) is allowed to change it.
+[`bp repair`](../reference/plane/repair.md), once it is built, is allowed to
+change it.
 
 **Standing in a worktree does not name its member.** `cd`ing into `acme/api` and
 running a command resolves the **plane**, never the member. `bp rm` still makes
@@ -52,8 +53,9 @@ subject you cannot predict.
 **Removing a member is not removing a project.**
 [`bp rm @api`](../reference/plane/rm.md) takes `@api`'s worktree out of *this
 plane* and touches nothing else — not the project, not its repository, not any
-other plane. Removing a project is [`bp project rm`](../reference/project/rm.md),
-and project removal is never spelled as a bare verb.
+other plane. Removing a project will be
+[`bp project rm`](../reference/project/rm.md), which is not built yet, and project
+removal is never spelled as a bare verb.
 
 ## Every member names its own branch
 
@@ -71,9 +73,9 @@ the worktree's `HEAD` at the moment you ask, so it is true by construction, and
 switching branches in a worktree is ordinary use that bitplane simply reports.
 
 Neither `create` nor `add` will guess a branch for you. There is no plane-level
-branch to inherit, and falling back to the repository's own default branch would
+branch to inherit, and falling back to the repository's own base branch would
 be worst exactly where it was meant to help: for an adopted project or an ad-hoc
-member, that default is the branch your checkout is already sitting on, so the
+member, that is the branch your checkout is already sitting on, so the
 convenience would resolve straight into `branch_occupied`.
 
 ## Ad-hoc members
@@ -99,17 +101,16 @@ It is a kind of **member**, not a kind of project. It has no `project.toml`, so:
   silently, not as an error. [`bp run`](../reference/plane/run.md) against one
   *is* an error, because `bp run` takes a project.
 
-This is the right default for a repository you are touching once. If you find
-yourself typing the same path into `bp create` every week, that is the moment to
-[adopt it](../guides/adopt-an-existing-checkout.md) — the checkout does not move
-and nothing you have breaks, and you get `@name`, scripts and `bin/`.
+This is the way to use a checkout you already have; see
+[Use an existing checkout](../guides/use-an-existing-checkout.md). Giving it a
+name, scripts and `bin/` without moving it is what
+[`bp project adopt`](../reference/project/adopt.md) is for, and that command is not
+built yet.
 
 Ad-hoc members are not second-class in the things that matter.
-[`bp status`](../reference/plane/status.md) reports them,
+[`bp status`](../reference/plane/status.md) reports them, and
 [`bp destroy`](../reference/plane/destroy.md) checks them for uncommitted work
-and refuses over it exactly as hard, and
-[`bp doctor --sweep-source-repos`](../reference/plane/doctor.md#the-four-sweeps)
-sweeps their repositories, whose paths it reads out of the plane files.
+and refuses over it exactly as hard.
 
 ## One worktree per repository, checked properly
 

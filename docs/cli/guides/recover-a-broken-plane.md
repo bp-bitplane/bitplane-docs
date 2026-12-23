@@ -7,22 +7,18 @@ sidebar_label: Recover a broken plane
 
 :::in-progress
 
-The diagnosis half works today: [`bp list`](../reference/plane/list.md),
-[`bp show`](../reference/plane/show.md) and
-[`bp status`](../reference/plane/status.md), plus the
-[`bp destroy`](../reference/plane/destroy.md),
-[`bp rm`](../reference/plane/rm.md) and [`bp add`](../reference/plane/add.md)
-this page sends you to. [`bp repair`](../reference/plane/repair.md),
+Everything on this page works today. What is missing is a command that reconnects
+a plane after something moved: [`bp repair`](../reference/plane/repair.md),
 [`bp rename`](../reference/plane/rename.md) and
-[`bp doctor`](../reference/plane/doctor.md) do not exist yet — the sections
-using them describe what is being built.
+[`bp doctor`](../reference/plane/doctor.md) are not built yet, and some of `bp`'s
+own messages already name them.
 
 :::
 
 Something moved, something vanished, or a `create` died halfway. Every one of
-these has a named shape and exactly one command that fixes it.
+these has a named shape and a way out.
 
-**Start by looking.** All four diagnostic commands are reads: no locks, no
+**Start by looking.** All three diagnostic commands are reads: no locks, no
 files written, nothing repaired behind your back. Running them cannot make
 anything worse.
 
@@ -30,7 +26,6 @@ anything worse.
 bp list           # every plane, and its health
 bp show           # this plane, in detail
 bp status         # git's own view of every member
-bp doctor         # what a plane-directory scan structurally cannot see
 ```
 
 A finding is reported at **exit `3`**, which means *the command worked, now look
@@ -81,42 +76,20 @@ deliberately outside it — so discarding and re-running *is* the repair.
 mv ~/planes/bp-a3f9c2e1 ~/planes/auth-work     # don't
 ```
 
-git now looks for every worktree at its old path and finds nothing.
+The repositories still record every worktree at its old path, and the plane
+file's `id` no longer matches the directory:
+
+```
+findings
+  plane.toml says bp-a3f9c2e1; this directory is auth-work
+  the plane was moved outside bp, or a rename was interrupted; bp repair reconnects the worktrees and settles the id
+```
+
+`bp repair` is not built yet, so **move the directory back**:
 
 ```sh
-cd ~/planes/auth-work
-bp repair
+mv ~/planes/auth-work ~/planes/bp-a3f9c2e1
 ```
-
-```
-auth-work  ~/planes/auth-work
-
-  @api  feat-login  repaired  acme/api
-  @web  feat-login  repaired  acme/web
-```
-
-`repair` runs `git worktree repair` for each source repository and rewrites the
-plane file's keys to where the worktrees actually are. It is **idempotent** —
-running it on a healthy plane does nothing and says so — so there is never a
-reason not to try it.
-
-**Next time, use [`bp rename`](../reference/plane/rename.md)**, which moves the
-directory and repairs as it goes:
-
-```sh
-bp rename auth-work
-```
-
-A plane id is mutable by design, so renaming is expected rather than exceptional.
-Just remember the consequence: nothing outside bitplane should store a plane id
-and expect it to resolve later.
-
-### A rename that was interrupted
-
-The plane file's `id` is written **last**, so a plane whose `id` disagrees with
-its directory name is a reliable *this rename is unfinished* signal rather than
-a lie. It is also exactly the state a hand-`mv` leaves, and the cure is the same
-either way: `bp repair`, or run the `bp rename` again. Both converge.
 
 ## You moved a worktree inside the plane
 
@@ -124,24 +97,20 @@ either way: `bp repair`, or run the `bp rename` again. Both converge.
 mv acme/www acme/web     # don't
 ```
 
-Same command, same reason:
+:::danger[Move it back before you run `bp destroy`]
+
+`bp` looks for the worktree only at the path in `plane.toml`. Once it has moved,
+`bp destroy` can't see uncommitted or untracked files in it, so it deletes them
+with the plane directory **without refusing**.
+
+:::
 
 ```sh
-bp repair
+mv acme/web acme/www
 ```
 
-```
-auth-work  ~/planes/auth-work
-
-  @api  feat-login  unchanged  acme/api
-  @web  feat-login  repaired   acme/web (moved from acme/www)
-```
-
-Worth knowing *why* this is not a free act. A plain `mv` leaves git reporting
-the worktree at its old path and marking it `prunable` — git's word for *the
-directory is gone*. That is one of the signals bitplane treats as staleness, so
-a moved worktree looks like garbage at a path where nothing can find your work
-to veto over. `repair` is what turns the move into a supported one.
+`bp` reports a moved worktree as `worktree missing`, exactly as if it had been
+deleted. Look for the directory before you decide which of the two happened.
 
 ## A member's worktree is gone
 
@@ -156,19 +125,27 @@ findings
         bp rm @web drops it; bp add @web:<branch> puts it back
 ```
 
-The plane lists a member whose directory is not there. `repair` will **report**
-this and not fix it — it repairs a plane, it does not converge one. Recreating a
-worktree you deleted would be bitplane deciding you did not mean it.
+The plane lists a member whose directory is not there. bitplane reports it and
+does not fix it: recreating a worktree you deleted would be bitplane deciding you
+did not mean it.
 
 Two commands, and which one you want depends on what you meant:
 
 ```sh
-bp rm @web                    # I am done with it — drops the listing
-bp add @web:feat-login        # I want it back — makes a new worktree
+# I am done with it: drop the member and, for an owned project, its branch
+bp rm @web
 ```
 
-`bp rm` tolerates a member whose worktree is already gone; it reports
-`already gone` and converges.
+```sh
+# I want it back: rebuild the worktree at the same path, on the same branch
+cd ~/.local/share/bitplane/projects/web/repo.git
+git worktree prune
+git worktree add ~/planes/auth-work/acme/web feat-login
+```
+
+`bp rm` refuses if the branch has commits that are not on `origin`, even though the
+directory is gone: the commits are still in the project's repository, and deleting
+the branch would lose them. Uncommitted work went with the directory.
 
 ## The source repository is gone
 
@@ -211,15 +188,11 @@ un-remove a worktree — so the design makes finishing safe instead. Refusals ar
 re-checked against what survived, and members already gone come back
 `already gone`.
 
-The same is true of `repair`, `rename` and `project rename`, all of which sit on
-`git worktree repair`, which is idempotent by construction. Running any of them
-a second time is always safe.
-
 ## A `plane.toml` that will not parse
 
 ```
 broken.plane  ~/planes/broken.plane
-  plane.toml: unknown key "status" at line 4
+  ~/planes/broken.plane/plane.toml: unknown key "status"
 ```
 
 The listing keeps going — one unreadable file never aborts a scan — and
@@ -227,46 +200,25 @@ The listing keeps going — one unreadable file never aborts a scan — and
 business rewriting.
 
 Fix it by hand. A plane file has exactly three keys: `version`, `id` and
-`[members]`. The same applies to a `project.toml` that will not parse; the error
-always names the offending key and lists what was legal.
+`[members]`. The same applies to a `project.toml` that will not parse;
+[`bp project list`](../reference/project/list.md) names the offending key.
+
+Fix a broken `project.toml` before you destroy a plane that holds the project. Until
+you do, `bp destroy` and `bp rm` say `the source repo is missing`, which is not what
+is wrong. Don't answer that with `--waive source_repo_missing`: it skips the checks
+for uncommitted and unpushed work.
 
 ## Nothing is wrong but nothing works either
 
-```sh
-bp doctor
-```
+`bp list` reads the planes directory, so there are things it cannot see. Until
+[`bp doctor`](../reference/plane/doctor.md) is built, check for them by hand:
 
-`bp list` reads the planes directory, so there are things it structurally cannot
-see: a worktree belonging to a plane whose file was never written, a project
-directory holding a half-fetched repository, a branch somebody switched away
-from before the plane was destroyed. `doctor` sweeps the source repositories and
-both data directories and reports everything bitplane has a claim on.
-
-```
-findings
-  ~/.local/share/bitplane/projects/codestyle
-    holds repo.git but no project.toml, so it is not a project
-    bp project add git@gitlab.com:acme/codestyle.git will reuse the objects
-
-1 finding
-```
-
-**It reports and never repairs.** Nothing is deleted, rewritten or fixed, and
-every finding names the command that fixes it — sometimes a `git` command rather
-than a `bp` one:
-
-```
-  @api  refs/heads/feat-a
-    no worktree and no plane holds this branch
-    git -C ~/.local/share/bitplane/projects/api/repo.git branch -D feat-a removes it
-```
-
-bitplane prints that command rather than running it. Deciding a branch is
-disposable is a judgement about your work, and it is not bitplane's to make.
-
-The branch sweep and the worktree sweep need `--sweep-source-repos`, which is
-off by default because it costs one git invocation per project. Everything else
-`doctor` does is filesystem-only.
+- **A project root with a `repo.git` and no `project.toml`** is a
+  `bp project add` that did not finish. Run it again; it reuses the objects.
+- **A directory in the planes directory with no `plane.toml`** is not a plane, and
+  `bp create --id` refuses its name.
+- **A branch you switched away from** before the plane was destroyed is still in
+  the project's repository. `git branch` in its `repo.git` lists it.
 
 ## "Another bitplane process holds it"
 
@@ -301,19 +253,18 @@ half-built. See [the requirement](../install.md#before-anything-git-236).
 | --- | --- |
 | `create never completed` | `bp destroy -p <id>` |
 | `plane_incomplete` from anything else | `bp destroy -p <id>` |
-| you `mv`'d the plane, or a worktree in it | `bp repair` |
-| the plane file's id disagrees with its directory | `bp repair`, or `bp rename` again |
-| `worktree missing` | `bp rm <member>`, or `bp add <member>:<branch>` |
+| you `mv`'d the plane, or a worktree in it | `mv` it back |
+| the plane file's id disagrees with its directory | `mv` the plane back to that id |
+| `worktree missing` | look for a moved directory first; then `bp rm <member>`, or `git worktree add` to get it back |
 | `source repo missing` | rescue by hand, then `bp rm <member> --waive source_repo_missing` |
-| an interrupted `destroy` / `repair` / `rename` | run it again — they converge |
+| an interrupted `destroy` or `rm` | run it again — they converge |
 | `plane.toml: unknown key` | edit the file; nothing is auto-repaired |
 | `lock_timeout`, exit `5` | wait, then run the same command |
-| something nothing else can see | `bp doctor --sweep-source-repos` |
 
 ## Next
 
-- [`bp repair`](../reference/plane/repair.md) ·
-  [`bp doctor`](../reference/plane/doctor.md)
+- [`bp destroy`](../reference/plane/destroy.md) ·
+  [`bp rm`](../reference/plane/rm.md)
 - [Exit codes](../reference/exit-codes.md) — what each one means, and why `3` is
   a success
 - [The ownership boundary](../concepts/ownership-boundary.md) — why bitplane

@@ -31,11 +31,11 @@ is the repair.
 Every member needs a branch, from its own suffix or from `-b`. A member with
 neither is [`branch_unspecified`](../refusals-and-waivers.md#usage-failures).
 
-Defaulting to each member's own default branch was considered and rejected: for
+Defaulting to each member's own base branch was considered and rejected: for
 an **adopted** project or an **ad-hoc member** that branch is the one the user's
 checkout is sitting on, so the convenience would resolve straight into
 [`branch_occupied`](../refusals-and-waivers.md#branch_occupied) for exactly the
-members it was meant to make easy. The default branch is the **base** a plane
+members it was meant to make easy. The base branch is what a plane
 branch is cut from, not a branch to land on.
 
 ## Flags
@@ -240,7 +240,8 @@ remedy: Nothing was left behind. Fix what the rows report, then run bp create ag
 
 Exit `130`. The first interrupt stops scheduling, waits for the children already
 running, unwinds, and prints what it has. A second exits immediately and leaves
-whatever was in flight where it fell.
+whatever was in flight where it fell. An interrupt during the fetch, before
+anything is claimed, exits `1` with `fetch_failed` instead.
 
 ```
 $ bp create @api @web @docs -b feat-login

@@ -4,6 +4,14 @@ title: Exit codes
 
 # Exit codes
 
+:::in-progress
+
+The codes work as described for every command that exists. Two commands named here
+do not exist yet: [`bp repair`](./plane/repair.md) and
+[`bp doctor`](./plane/doctor.md).
+
+:::
+
 Six codes, plus the one the shell gives you. Every command uses the same set,
 and every code below is reachable from a worked example on a command page.
 
@@ -70,8 +78,10 @@ Every other mutation either does the thing or fails.
 
 **A listing tolerates a file it cannot read; a `show` does not.** `bp list` and
 `bp project list` report an unreadable file as a row and keep scanning, which is
-exit `3`. `bp show` and `bp project show` have exactly one file to read, so
-failing to read it is exit `1`.
+exit `3`. `bp show` has exactly one file to read, so failing to read it is exit
+`1`.
+
+A config file that does not parse is exit `1` from every command, listings included.
 
 ## `4` is checked once, before anything is touched
 
@@ -101,8 +111,12 @@ stdout, and exits `130`. Those rows are not a courtesy — they are the repair
 instruction.
 
 **The second Ctrl-C** exits immediately, and whatever was in flight is left
-where it fell. [`bp repair`](./plane/repair.md) and
-[`bp destroy`](./plane/destroy.md) are how you clean up after that.
+where it fell. [`bp destroy`](./plane/destroy.md) is how you clean up after that.
+
+**Some interrupts exit `1`, not `130`.** When Ctrl-C ends the child that `bp` is
+waiting for, `bp` can report that child's failure instead: `fetch_failed` from
+`bp create` while it is fetching, `project_add_aborted` from `bp project add`, and
+`script_failed` from `bp run`.
 
 ## See also
 

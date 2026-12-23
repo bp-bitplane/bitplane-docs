@@ -188,15 +188,15 @@ remedy: Run bp show to see the members of this plane.
 | code | when |
 | --- | --- |
 | `0` | every named script exited `0` |
-| `1` | a script exited non-zero, or the plane is incomplete |
+| `1` | a script exited non-zero or was ended by Ctrl-C, or the plane is incomplete |
 | `2` | bad arguments, an unknown script, or a project that is not a member |
 | `4` | git is missing, unusable or older than 2.36 |
-| `130` | interrupted |
+| `130` | interrupted twice |
 
 `bp run` refuses on a plane that was never finished being created, with
 [`plane_incomplete`](../refusals-and-waivers.md#plane_incomplete).
 
 ## See also
 
-- [`bp project show`](../project/show.md) — what scripts a project declares, and what runs at each point
+- [`bp project show`](../project/show.md) — what scripts a project declares, and what runs at each point; not built yet
 - [`bp create`](./create.md) · [`bp destroy`](./destroy.md) — the two points scripts fire at

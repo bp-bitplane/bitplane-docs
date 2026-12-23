@@ -41,8 +41,8 @@ sometimes carries a member is an implicit subject only some commands honour, and
 you cannot predict which.
 
 There is **no planes-directory constraint**. A plane outside the configured
-planes directory still resolves; being outside is a finding, not a reason to
-fail to find it.
+planes directory still resolves, and `show` does not report being outside as a
+finding.
 
 ## Flags
 
@@ -152,4 +152,4 @@ findings
 
 - [`bp list`](./list.md) — every plane at once
 - [`bp status`](./status.md) — what git says about each member
-- [`bp repair`](./repair.md) — the cure for most findings
+- [`bp repair`](./repair.md) — the cure for a plane that was moved; not built yet

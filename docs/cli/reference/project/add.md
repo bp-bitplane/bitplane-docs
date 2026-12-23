@@ -18,7 +18,8 @@ bp project add <url> [--name <name>]
 
 This makes an **owned** project: `bp` built the repo, so `bp` owns its branch
 namespace, its config, and the branches `destroy` cleans up. Pointing at a
-checkout you already have is [`bp project adopt`](./adopt.md) instead.
+checkout you already have is [`bp project adopt`](./adopt.md) instead, which is not
+built yet.
 
 ## Arguments
 
@@ -39,7 +40,11 @@ work. **A private repo you cannot `git clone` by hand is one `bp` cannot use.**
 Plus the [global flags](../global-flags.md#global-flags).
 
 A name is a `/`-separated path of segments, each lowercase
-`[a-z0-9][a-z0-9._-]*`, unique per host.
+`[a-z0-9][a-z0-9._-]*`, unique per host. The whole name is 128 characters at most.
+
+`bp` looks for projects at most 16 levels deep. A name with more segments still
+registers and works when you type it, but [`bp project list`](./list.md) does not
+show it.
 
 **The default is the whole path the forge gives the repo.**
 `git@gitlab.com:acme/platform/tooling/codestyle.git` registers as
@@ -61,7 +66,7 @@ a guess — two names differing only in case are one directory on a
 case-insensitive filesystem. `--name` is never rewritten.
 
 `repo.git` and `bin` may not be used as a segment: `bp` puts a directory of
-each name *inside* a project directory, and the walk that finds projects skips
+each name *inside* a project root, and the walk that finds projects skips
 both by name, so a project called `@acme/bin` would be registrable once and
 invisible thereafter.
 
@@ -77,11 +82,11 @@ A name may not **nest** inside another project, or contain one — see
   bin/               yours to create; never written to by bp
 ```
 
-Because the name is a path, the project directory is **nested**, and `bp`
+Because the name is a path, the project root is **nested**, and `bp`
 creates whatever intermediate directories it needs on the way down. Those hold
 no `project.toml`, so they are **not projects** — nothing lists them, nothing
-can name them, and [`bp project rm`](./rm.md) prunes them again when the last
-project under them goes.
+can name them, and [`bp project rm`](./rm.md), once built, will prune them when the
+last project under them goes.
 
 The source repo is built by hand rather than cloned:
 
@@ -189,9 +194,9 @@ so it is a second intent rather than a retry.
 ### The name would nest inside another project
 
 Exit `2`, and **unwaivable**. `@acme` and `@acme/codestyle` cannot both exist:
-the second would live inside the first's project directory, where
+the second would live inside the first's project root, where
 [`bp project rm @acme`](./rm.md) would take it along without mentioning it and
-the registry walk, which stops at the first `project.toml`, would never see it.
+the walk that finds projects, which stops at the first `project.toml`, would never see it.
 
 ```
 $ bp project add git@gitlab.com:acme/codestyle.git
@@ -213,7 +218,7 @@ Exit `1`. The **registration** is unwound; the **objects are kept**.
 ```
 error[project_add_aborted]: @codestyle was not registered
 
-  origin  could not fetch: Connection refused
+  origin  could not be fetched: git fetch --quiet exited 128: ssh: connect to host gitlab.com port 22: Connection refused
 
 remedy: The objects fetched so far were kept at ~/.local/share/bitplane/projects/codestyle/repo.git; re-running bp project add will reuse them.
 ```
@@ -221,8 +226,8 @@ remedy: The objects fetched so far were kept at ~/.local/share/bitplane/projects
 A cold fetch of a large repo is expensive to discard, and `init --bare` +
 `fetch` is resumable in a way `clone` is not: a partial object store is reused
 by the next fetch. Because `project.toml` was never written, **the leftover
-directory simply is not a project** — nothing lists it, and
-[`bp doctor`](../plane/doctor.md#the-four-sweeps) reports it.
+directory simply is not a project**, and nothing lists it.
+[`bp doctor`](../plane/doctor.md#the-four-sweeps) will report it once it is built.
 
 ### The URL derives a name the charset will not take
 
@@ -258,11 +263,11 @@ remedy: Move the repository out of a directory called .bitplane.
 | code | when |
 | --- | --- |
 | `0` | the project is registered |
-| `1` | the fetch or the write failed; nothing is registered |
+| `1` | the fetch or the write failed, or Ctrl-C ended the fetch; nothing is registered |
 | `2` | bad arguments, or a name that is taken, nesting, invalid or reserved |
 | `4` | git is missing, unusable or older than 2.36 |
 | `5` | a lock could not be taken in time |
-| `130` | interrupted |
+| `130` | interrupted twice |
 
 ## See also
 

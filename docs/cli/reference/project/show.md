@@ -68,9 +68,9 @@ your back.
 A script bound to no point — `reset-db` above — is legal and useful. It is
 runnable with [`bp run`](../plane/run.md) like any other.
 
-### The default branch is read from git, every time
+### The base branch is read from git, every time
 
-`default` is the **base** a new plane branch is cut from: `bp create @api -b
+`default` is the **base branch** a new plane branch is cut from: `bp create @api -b
 feat-login` creates `feat-login` starting at it. It is not a branch a worktree
 lands on — [`bp create`](../plane/create.md) and [`bp add`](../plane/add.md)
 both make you name the branch you want.

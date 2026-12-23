@@ -5,6 +5,12 @@ sidebar_label: Global flags
 
 # Global flags and directories
 
+:::implemented
+
+Everything on this page works as described.
+
+:::
+
 Every `bp` command accepts the flags on this page, resolves its directories by
 the same precedence, and prints a fan-out the same way. Nothing here is repeated
 on the individual command pages; they link back to it.
@@ -37,8 +43,7 @@ be documenting a feature that is not there.
 Every command that acts on an **existing** plane takes that plane from the
 current directory: `bp` canonicalises the working directory and walks up to the
 filesystem root, and the innermost `plane.toml` wins. A plane found outside the
-planes directory still resolves — being outside is something `bp list` reports,
-not a reason to refuse to find it.
+planes directory still resolves, although `bp list` does not list it.
 
 `-p <id>`, `--plane <id>` names a plane explicitly instead.
 
@@ -117,8 +122,8 @@ The outcome word is one of:
 | --- | --- |
 | `created` | the worktree was made by this run |
 | `removed` | the worktree was taken away by this run |
-| `repaired` | git's record of the worktree was rewritten |
-| `renamed` | the member moved with its plane |
+| `repaired` | git's record of the worktree was rewritten — [`bp repair`](./plane/repair.md), not built yet |
+| `renamed` | the member moved with its plane — [`bp rename`](./plane/rename.md), not built yet |
 | `unchanged` | it was already in the state asked for |
 | `already gone` | there was nothing left to remove; the run converged |
 | `skipped: <reason>` | not attempted — usually `aborted after an earlier failure` |

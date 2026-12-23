@@ -121,8 +121,8 @@ behind your back.
 The accepted cost of declaring bindings as toggles on each script is that *"what
 runs at `post_worktree_create`, in what order"* is not answerable from any one
 place in the file — you would read every table in order.
-[`bp project show`](../reference/project/show.md) prints the resolved sequence,
-which turns a file-reading problem into a command.
+[`bp project show`](../reference/project/show.md), which is not built yet, will
+print the resolved sequence.
 
 ## What a script gets
 
@@ -203,9 +203,8 @@ remedy: Legal keys are argv, shell, post_worktree_create and pre_worktree_remove
 
 Silence would cost you a script that never runs with no trace of why — your
 setup did not happen, your worktree is subtly wrong, and nothing in `bp create`'s
-output points at the cause. It fails at
-[`bp project show`](../reference/project/show.md) and
-[`bp doctor`](../reference/plane/doctor.md) too, not only when a plane is built.
+output points at the cause. [`bp project list`](../reference/project/list.md)
+reports it too, so you can check the file without building a plane.
 
 ## Scripts and `bin/` are different things
 
@@ -225,5 +224,5 @@ nothing is reported, no error. `bp run` against one is an error, because
 - [Set up per-project scripts](../guides/per-project-scripts.md) — the guide
 - [`bp run`](../reference/plane/run.md) — the full contract, including the
   environment
-- [`bp project show`](../reference/project/show.md) — what a project declares,
-  and what runs at each point
+- [`bp project list`](../reference/project/list.md) — reports a `project.toml`
+  that does not parse

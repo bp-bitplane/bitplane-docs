@@ -9,9 +9,12 @@ A **project** is one repository that bitplane knows about by name, plus whatever
 once and you can put it in any plane by name for ever after:
 
 ```sh
-bp project add git@gitlab.com:acme/api.git     # once
-bp create @api @web -b feat-login              # every time after that
+bp project add git@gitlab.com:acme/api.git --name api     # once
+bp create @api @web -b feat-login                         # every time after that
 ```
+
+Without `--name`, that project is called `@acme/api` — see
+[the name](#the-name). The examples on this site use short names.
 
 A project is exactly **a directory containing a `project.toml`**, under
 `$XDG_DATA_HOME/bitplane/projects/`. The set of projects on your machine is the
@@ -34,6 +37,15 @@ no scripts and nothing to fetch.
 There are exactly two kinds of project, and the difference decides everything
 else.
 
+:::note[Adopting is not built yet]
+
+`bp` works with adopted projects, but
+[`bp project adopt`](../reference/project/adopt.md), the command that registers
+one, does not exist yet. Until it does, use the checkout as an
+[ad-hoc member](./member.md#ad-hoc-members).
+
+:::
+
 |  | **owned** | **adopted** |
 | --- | --- | --- |
 | registered with | `bp project add <url>` | `bp project adopt <path>` |
@@ -50,7 +62,7 @@ you can predict the whole of the rest of that column.
 ### Owned
 
 ```sh
-bp project add git@gitlab.com:acme/api.git
+bp project add git@gitlab.com:acme/api.git --name api
 ```
 
 bitplane builds a bare repository at `repo.git`, points it at the URL, and
@@ -104,7 +116,7 @@ owned project holds no branch to collide with.
 ## The name
 
 A project's name is a **path**: `/`-separated segments, each lowercase
-`[a-z0-9][a-z0-9._-]*`, unique on your machine. `--name` overrides the default,
+`[a-z0-9][a-z0-9._-]*`, unique on your machine and 128 characters at most. `--name` overrides the default,
 and the default is *use the namespace when there is one*:
 
 - from a **URL with a host**, the whole path after it —
@@ -124,7 +136,7 @@ are one directory on a case-insensitive filesystem, so there is nothing there
 to guess at. A name you type is never rewritten.
 
 Two names cannot **nest**: `@acme` and `@acme/codestyle` cannot both exist,
-because the second would live inside the first's project directory, where
+because the second would live inside the first's project root, where
 removing `@acme` would take it along without mentioning it. That refusal cannot
 be waived.
 
@@ -142,10 +154,10 @@ remedy: acme/codestyle-2 is free; re-run with --name acme/codestyle-2.
 Two commands instead of one, deliberately. A default that renames itself behind
 your back is worse than an error that names the conflict.
 
-Projects can be renamed later with
-[`bp project rename`](../reference/project/rename.md), which moves the project
-directory and sweeps every plane holding it. Planes keep the subdirectory names
-they were built with.
+There is no way to rename a project yet.
+[`bp project rename`](../reference/project/rename.md) will move the project
+root and update every plane holding it; planes will keep the subdirectory
+names they were built with.
 
 ## The `@` sigil
 
@@ -158,19 +170,19 @@ It is **required wherever a path would also be accepted**, which is `bp create`,
 `bp add` and `bp rm`, because that is the only place the two could be confused.
 The sigil is the whole of what keeps them apart: `@acme/codestyle` is a
 project, and bare `acme/codestyle` is a relative path.
-Everywhere else it is optional: `bp project show api` and
-`bp project show @api` are the same command. bitplane always prints a project
+Everywhere else it is optional: `bp project fetch api` and
+`bp project fetch @api` are the same command. bitplane always prints a project
 with the sigil, so its output is unambiguous even where its input did not need
 to be.
 
-## The default branch is a base, not a destination
+## The `default` branch is a base, not a destination
 
-[`bp project show`](../reference/project/show.md) reports a `default` branch.
+[`bp project add`](../reference/project/add.md) reports a `default` branch.
 It is easy to read that as *the branch a worktree lands on*. It is not.
 
-The default branch is the **base a new branch is cut from**. `bp create @api -b
+It is the **base branch**, the one a new branch is cut from. `bp create @api -b
 feat-login` creates `feat-login` starting at it — and if `feat-login` already
-exists, the default branch plays no part at all. bitplane never picks a branch
+exists, the base branch plays no part at all. bitplane never picks a branch
 for your worktree; you name it, every time.
 
 It is resolved from git on every call, never stored: `refs/remotes/origin/HEAD`

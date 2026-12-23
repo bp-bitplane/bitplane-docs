@@ -1,17 +1,18 @@
 ---
-title: Installation
+title: Install bp
 ---
 
-# Installation
+# Install `bp`
 
 :::in-progress
 
-Every channel below is **built and wired up**, and **no release has been tagged
-yet**, so every one of them is still empty. What is missing is a tag, not
-plumbing: pushing one runs the release, and each channel fills in.
+**No release has been tagged yet**, so the install script and the GitHub
+Releases page have nothing to download. Until there is one,
+[building from source](#building-from-source) is the only way to get a `bp` on
+your machine.
 
-Until then, [building from source](#building-from-source) is the only way to get
-a `bp` on your machine.
+To install the other bitplane tools as well, see
+[Install](../introduction/install.md).
 
 :::
 
@@ -80,7 +81,7 @@ all assume POSIX. WSL2 works, and is where your worktrees want to live anyway.
 ### Install script
 
 ```sh
-curl --proto '=https' --tlsv1.2 -LsSf https://github.com/AlfonzAlfonz/bitplane/releases/latest/download/bitplane-cli-installer.sh | sh
+curl --proto '=https' --tlsv1.2 -LsSf https://github.com/bp-bitplane/bitplane-cli/releases/latest/download/bitplane-cli-installer.sh | sh
 ```
 
 Detects your platform, downloads that archive from the GitHub release, and puts
@@ -93,30 +94,14 @@ split is visible from outside.
 ### GitHub Releases
 
 One `.tar.xz` per platform on
-[the releases page](https://github.com/AlfonzAlfonz/bitplane/releases), each
+[the releases page](https://github.com/bp-bitplane/bitplane-cli/releases), each
 next to its own `.sha256`. Unpack it and move `bp` onto your `PATH`. This is the channel with no
 magic in it, and the one to use when you want to see what you are installing
 before you install it.
 
 ### npm
 
-```sh
-npm install -g bitplane
-```
-
-The npm package is a thin wrapper. Installing it runs a `postinstall` script
-that works out which platform you are on and downloads that one archive from the
-GitHub release — the same archive the other channels ship. Nothing is compiled,
-and the only JavaScript involved is the handful of lines that do the download.
-
-Shipping in Rust does not cost the npm channel, which is the point. Use it if
-npm is how your team installs tools; there is no other reason to prefer it.
-
-**Two caveats, because the download happens at install time rather than at
-resolve time.** `npm install --ignore-scripts` gets you the wrapper and no
-binary, and an offline or mirrored registry does not help, because the binary
-does not come from the registry. If either applies to you, use the install
-script or the archive.
+**Switched off for now.** The first release will not publish an npm package.
 
 ### Homebrew
 
@@ -133,14 +118,14 @@ there and somebody else may take it.
 `cargo install --git` works and is supported:
 
 ```sh
-cargo install --git https://github.com/AlfonzAlfonz/bitplane bitplane-cli
+cargo install --git https://github.com/bp-bitplane/bitplane-cli bitplane-cli
 ```
 
 ## Building from source
 
 ```sh
-git clone https://github.com/AlfonzAlfonz/bitplane
-cd bitplane
+git clone https://github.com/bp-bitplane/bitplane-cli
+cd bitplane-cli
 cargo build --release
 ```
 
@@ -182,29 +167,22 @@ that precedence. That is documented once, on
 There is no third location. bitplane writes a config file only if you write one,
 keeps no database, no index and no cache, and leaves exactly one kind of mark
 outside those two directories: git's own administrative record of a worktree,
-inside repositories it did not create.
-[`bp doctor --footprint`](./reference/plane/doctor.md#--footprint) lists all of
-it, which is also the uninstall answer.
+under `.git/worktrees/` in repositories it did not create.
 
 ## Uninstalling
 
-Remove the binary the way your channel installed it — `npm uninstall -g
-bitplane`, or delete the file. The install script leaves two more things of its
+Delete the binary. If you built it with `cargo install`, that is
+`cargo uninstall bitplane-cli`. The install script leaves two more things of its
 own: `~/.config/bitplane-cli/`, holding its receipt and the `env` scripts that
 put `~/.local/bin` on your `PATH`, and the line sourcing them in your shell's rc
-file. Neither belongs to `bp` and neither is listed by `--footprint` below.
+file.
 
-Then, if you want the data gone too:
-
-```sh
-bp doctor --footprint     # see everything bp owns, before deleting any of it
-```
-
-Destroy your planes with [`bp destroy`](./reference/plane/destroy.md) rather
+Then, if you want the data gone too, destroy your planes with [`bp destroy`](./reference/plane/destroy.md) rather
 than deleting `~/planes` by hand: destroying is what removes git's record of
 each worktree from the repository it came from, and what deletes the branches in
 projects bitplane owns. Deleting the directory instead leaves those records
 behind, and git will keep insisting those branches are checked out somewhere.
+Once the planes are gone, delete the projects directory and the config file.
 
 ## Next
 

@@ -1,9 +1,9 @@
 ---
-title: Introduction
-slug: /
+title: cli
+sidebar_label: Overview
 ---
 
-# Introduction
+# cli
 
 A change rarely stops at one repository. The API needs a field, the web client
 needs to read it, the docs need to say so — three repositories, three branches
@@ -30,7 +30,7 @@ committed or pushed.
 bitplane is a thing that makes directories. Inside them, you are alone with git.
 
 **It never commits, pushes, stashes, checks out or resets.** It creates a
-worktree, moves it, repairs it and removes it; everything you do in between —
+worktree and removes it; everything you do in between —
 committing, rebasing, switching branches, abandoning the whole thing — is
 ordinary use, not something to be tracked or corrected. See
 [the ownership boundary](./concepts/ownership-boundary.md), which is the rule

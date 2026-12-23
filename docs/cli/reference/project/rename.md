@@ -18,7 +18,7 @@ bp project rename <project> <new-name>
 ```
 
 This is the **one operation in the tool that mutates many planes at once**.
-Moving the project directory breaks the gitdir pointer of every member worktree
+Moving the project root breaks the gitdir pointer of every member worktree
 derived from it, so the sweep is unavoidable.
 
 `rename` **converges**: interrupt it and run it again, and it finishes.
@@ -54,7 +54,7 @@ Only the [global flags](../global-flags.md#global-flags).
 1. **Acquire every holding plane's lock, then the project lock.** Plane before
    project, never the reverse — that ordering is what makes a deadlock cycle
    unconstructible.
-2. `mv` the project directory, creating whatever intermediate directories the
+2. `mv` the project root, creating whatever intermediate directories the
    new name needs.
 3. **Prune the intermediate directories the old name left behind**, bottom-up,
    stopping at the first one that is not empty.

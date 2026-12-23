@@ -130,11 +130,12 @@ worked and since lost a worktree. That is what makes it safe to discard with
 | `3` | at least one plane reported a finding |
 | `4` | git is missing, unusable or older than 2.36 |
 
-`list` never exits `1` or `5`. It takes no locks, and a plane it cannot read is
-a row rather than a failure.
+`list` never exits `5`, because it takes no locks. A plane it cannot read is a row
+rather than a failure. It exits `1` when a config file does not parse or the planes
+directory cannot be read.
 
 ## See also
 
 - [`bp show`](./show.md) — one plane, in detail
 - [`bp status`](./status.md) — git's own view of every member
-- [`bp doctor`](./doctor.md) — what the planes directory structurally cannot see
+- [`bp doctor`](./doctor.md) — what the planes directory structurally cannot see; not built yet

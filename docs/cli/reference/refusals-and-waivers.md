@@ -4,6 +4,14 @@ title: Refusals and waivers
 
 # Refusals and waivers
 
+:::in-progress
+
+Nothing raises [`project_in_use`](#project_in_use) or `repair_failed` yet: they belong
+to commands that do not exist. Some remedies name such commands too: `bp doctor`,
+`bp project adopt` and `bp project show`.
+
+:::
+
 Every way `bp` declines to do something, the exact words it uses, and — where
 one exists at all — the waiver that answers it.
 
@@ -185,9 +193,9 @@ blocking planes are always listed **by id**.
 #### `project_name_nests`
 
 `@acme` and `@acme/codestyle` cannot both exist. The second would live inside
-the first's project directory, where
+the first's project root, where
 [`bp project rm @acme`](./project/rm.md) would take it along without mentioning
-it and the registry walk, which stops at the first `project.toml`, would never
+it and the walk that finds projects, which stops at the first `project.toml`, would never
 have listed it.
 
 ```
@@ -343,7 +351,7 @@ so there is no remedy; a different one is a real collision, and the remedy
 carries the next free name, suffixed on the **last segment**.
 
 `project_name_nests` and `reserved_name_segment` are both about names a nested
-registry cannot hold. See
+projects directory cannot hold. See
 [the unwaivable ones](#project_name_nests) for why nesting has no waiver.
 
 The second `reserved_plane_id` and `invalid_plane_id` rows are

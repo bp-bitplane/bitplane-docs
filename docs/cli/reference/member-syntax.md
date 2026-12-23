@@ -4,6 +4,13 @@ title: Member syntax
 
 # Member syntax
 
+:::in-progress
+
+Everything on this page works, except [`bp project adopt`](./project/adopt.md), which
+one error message sends you to and which does not exist yet.
+
+:::
+
 A **member** is one worktree in a plane, together with what it is a worktree of.
 `bp create` and `bp add` take members; `bp rm` takes members that are already in
 the plane. This page is how you write one.
@@ -36,7 +43,7 @@ your command line, and the bare name is what appears in `BITPLANE_PROJECT`, in
 
 It is **required wherever a path would also be accepted** — that is, on
 `bp create`, `bp add` and `bp rm` — and **optional everywhere else**:
-`bp project show codestyle` and `bp project show @codestyle` are the same
+`bp project fetch codestyle` and `bp project fetch @codestyle` are the same
 command. `bp` always prints a project with the sigil.
 
 ### Paths
@@ -78,7 +85,7 @@ A plane has no branch, and nothing is derived from what the other members happen
 to be on — that would make `bp add`'s behaviour depend on what you did in an
 unrelated worktree last week.
 
-`bp create` requires one too. A member's own default branch is not a fallback:
+`bp create` requires one too. A member's own base branch is not a fallback:
 for an adopted project or an ad-hoc member that is the branch the user's
 checkout occupies, so falling back to it would refuse. With neither `-b` nor a
 suffix the request is
@@ -99,14 +106,15 @@ error[member_path_ambiguous]: ~/projects/weird:name could be a path or a member 
 remedy: Register it with bp project adopt and use its @name instead.
 ```
 
-`bp project adopt` takes a path and no branch, so it has no such ambiguity;
-adopting the repo once makes it addressable as `@name` forever after.
+`bp project adopt` will take a path and no branch, so it has no such ambiguity.
+Until it exists, rename the directory or reach it through a symlink whose name has
+no colon.
 
 ## What a member is not
 
 - **Not a worktree path.** `bp rm acme/api` does not work; `bp rm @api`
   does. The path is where the worktree happens to live, and
-  [`bp repair`](./plane/repair.md) is allowed to change it.
+  [`bp repair`](./plane/repair.md), once built, is allowed to change it.
 - **Not unique per `(project, branch)`.** A plane holds **at most one worktree
   per project**. Two branches of one repo is two planes. A second member
   resolving to a project the plane already holds is

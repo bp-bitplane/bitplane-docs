@@ -38,6 +38,14 @@ Plus the [global flags](../global-flags.md#global-flags).
 There is **no `--force`**. Every reason is waived individually, so you cannot
 accidentally override the one you did not mean to.
 
+:::danger[A worktree you moved is not checked]
+
+`destroy` looks for each worktree only at the path in `plane.toml`. If you moved one
+inside the plane with `mv`, its uncommitted and untracked files are deleted without a
+refusal. Move it back first.
+
+:::
+
 ## What it does
 
 1. Collect **every** refusal across **every** member and return them in one
@@ -153,4 +161,4 @@ and tear down; the unwind is yours.
 
 - [Refusals and waivers](../refusals-and-waivers.md)
 - [`bp rm`](./rm.md) — the same rules, for one member
-- [`bp repair`](./repair.md) — for a plane that moved rather than one you are done with
+- [`bp repair`](./repair.md) — for a plane that moved rather than one you are done with; not built yet

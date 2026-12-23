@@ -1,16 +1,69 @@
 import type { SidebarsConfig } from "@docusaurus/plugin-content-docs";
 
-const toolSidebar = (tool: string): SidebarsConfig[string] => [
+type Items = Extract<SidebarsConfig[string], unknown[]>;
+type Sections = Partial<Record<"concepts" | "guides" | "reference", Items>>;
+
+const toolSidebar = (tool: string, sections: Sections = {}, intro: Items = []): Items => [
   `${tool}/index`,
-  ...["concepts", "guides", "reference"].map((section) => ({
+  ...intro,
+  ...(["concepts", "guides", "reference"] as const).map((section) => ({
     type: "category" as const,
     label: section[0].toUpperCase() + section.slice(1),
     collapsed: false,
     link: { type: "doc" as const, id: `${tool}/${section}/index` },
-    items: [],
+    items: sections[section] ?? [],
   })),
   `${tool}/glossary`,
 ];
+
+const pages = (dir: string, names: string[]) => names.map((name) => `${dir}/${name}`);
+
+const cliSections: Sections = {
+  concepts: pages("cli/concepts", ["plane", "project", "member", "script", "ownership-boundary"]),
+  guides: pages("cli/guides", [
+    "run-a-task-across-repos",
+    "use-an-existing-checkout",
+    "per-project-scripts",
+    "recover-a-broken-plane",
+  ]),
+  reference: [
+    ...pages("cli/reference", [
+      "global-flags",
+      "member-syntax",
+      "exit-codes",
+      "refusals-and-waivers",
+      "requests-on-stdin",
+      "progress-fd",
+    ]),
+    {
+      type: "category",
+      label: "Plane commands",
+      items: pages("cli/reference/plane", [
+        "create",
+        "add",
+        "rm",
+        "destroy",
+        "list",
+        "show",
+        "status",
+        "run",
+      ]),
+    },
+    {
+      type: "category",
+      label: "Project commands",
+      items: pages("cli/reference/project", ["add", "list", "fetch"]),
+    },
+    {
+      type: "category",
+      label: "Not built yet",
+      items: [
+        ...pages("cli/reference/plane", ["rename", "repair", "doctor"]),
+        ...pages("cli/reference/project", ["adopt", "show", "rename", "rm"]),
+      ],
+    },
+  ],
+};
 
 export default {
   docs: [
@@ -34,7 +87,7 @@ export default {
       ],
     },
   ],
-  cli: toolSidebar("cli"),
+  cli: toolSidebar("cli", cliSections, ["cli/install"]),
   sessiond: toolSidebar("sessiond"),
   gateway: toolSidebar("gateway"),
 } satisfies SidebarsConfig;

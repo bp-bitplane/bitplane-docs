@@ -30,13 +30,14 @@ Only the [global flags](../global-flags.md#global-flags).
 ## What counts as a project
 
 **A project is exactly a directory containing `project.toml`.** That is what
-makes the set of registered projects self-describing: there is no registry file,
-no index and no database — the projects directory *is* the registry.
+makes the set of registered projects self-describing: there is no separate list,
+no index and no database — the projects directory is the only record.
 
 A directory without a `project.toml` is not a project and is skipped. That
 includes the leftovers of an interrupted
 [`bp project add`](./add.md#the-fetch-fails), which hold `repo.git` and nothing
-else; [`bp doctor`](../plane/doctor.md#the-four-sweeps) is what reports those.
+else. [`bp doctor`](../plane/doctor.md#the-four-sweeps) will report those once it is
+built.
 
 A `project.toml` that does not parse is listed as a row in an error state naming
 the file and the error, and the scan continues.
@@ -63,8 +64,8 @@ by a `stat`, never by a stored field:
 
 ### Nothing is registered
 
-Exit `0`, with nothing on stdout. An empty registry is not an error, and neither
-is a projects directory that does not exist yet.
+Exit `0`, with nothing on stdout. An empty projects directory is not an error, and neither
+is one that does not exist yet.
 
 ### A project file will not parse
 
@@ -93,5 +94,5 @@ rewriting.
 
 ## See also
 
-- [`bp project show`](./show.md) — one project, in detail
+- [`bp project show`](./show.md) — one project, in detail; not built yet
 - [`bp list`](../plane/list.md) — planes rather than projects

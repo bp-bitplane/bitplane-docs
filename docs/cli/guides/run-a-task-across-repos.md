@@ -5,14 +5,6 @@ sidebar_label: Across several repos
 
 # Run a task across several repos
 
-:::in-progress
-
-Every step on this page works today, with one exception: **scripts do not run
-yet**, so step 2 leaves you with a plain checkout rather than an installed one.
-Each step links to the reference page that states exactly what is real.
-
-:::
-
 A ticket lands: logins need a new field. It touches the API, the web client and
 the docs — three repositories, one change. This guide takes you from nothing to
 three worktrees on one branch, through the work, and back to nothing.
@@ -20,9 +12,9 @@ three worktrees on one branch, through the work, and back to nothing.
 ## 1. Register the repositories, once
 
 ```sh
-bp project add git@gitlab.com:acme/api.git
-bp project add git@gitlab.com:acme/web.git
-bp project add git@gitlab.com:acme/docs.git
+bp project add git@gitlab.com:acme/api.git --name api
+bp project add git@gitlab.com:acme/web.git --name web
+bp project add git@gitlab.com:acme/docs.git --name docs
 ```
 
 ```
@@ -32,13 +24,15 @@ bp project add git@gitlab.com:acme/docs.git
   default    main
 ```
 
+`--name` is optional. Without it a project takes its whole path on the forge, so
+this one would be `@acme/api`.
+
 This is a once-per-repository step, not a once-per-task one. Each one builds a
 bare repository under `~/.local/share/bitplane/projects/` that bitplane owns and
 fetches into. See [`bp project add`](../reference/project/add.md).
 
-Already have one of them checked out and want to keep working in it? Register
-that instead, in place, with
-[`bp project adopt`](../guides/adopt-an-existing-checkout.md) — nothing moves.
+Already have one of them checked out and want to keep using that checkout?
+[Name it by its path](./use-an-existing-checkout.md) instead — nothing moves.
 
 ## 2. Make the plane
 
@@ -56,14 +50,14 @@ auth-work  ~/planes/auth-work
 
 Three worktrees, all on `feat-login`, under one directory. What happened, in
 order: each owned project was fetched, then the branch was resolved — it did not
-exist, so it was created off each project's default branch — then the worktrees
+exist, so it was created off each project's base branch — then the worktrees
 were built, then any [`post_worktree_create` scripts](./per-project-scripts.md)
 ran.
 
 **`--id auth-work` is optional.** Without it you get a generated
 `bp-a3f9c2e1`, which is fine for something you will finish today and
-unnavigable once you have four of them. You can always
-[rename it later](../reference/plane/rename.md).
+unnavigable once you have four of them. There is no way to
+[rename a plane](../reference/plane/rename.md) yet, so choose the id here.
 
 **`-b feat-login` is not optional.** Every member needs a branch, and there is
 no plane-level branch that could supply one — see
@@ -116,14 +110,14 @@ Pushing is yours. bitplane never pushes.
 ## 4. It turns out to touch a fourth repository
 
 ```sh
-bp project add git@gitlab.com:acme/infra.git     # not registered yet
+bp project add git@gitlab.com:acme/infra.git --name infra     # not registered yet
 bp add @infra:feat-login
 ```
 
 ```
 auth-work  ~/planes/auth-work
 
-  @infra  feat-login  created  acme/infra
+  @infra  feat-login  created (new branch)  acme/infra
 ```
 
 The branch is mandatory here too, and for a sharper reason than on `create`:
@@ -202,9 +196,9 @@ next `destroy` asks again. See
 ## The whole thing
 
 ```sh
-bp project add git@gitlab.com:acme/api.git      # once per repository
-bp project add git@gitlab.com:acme/web.git
-bp project add git@gitlab.com:acme/docs.git
+bp project add git@gitlab.com:acme/api.git --name api      # once per repository
+bp project add git@gitlab.com:acme/web.git --name web
+bp project add git@gitlab.com:acme/docs.git --name docs
 
 bp create @api @web @docs -b feat-login --id auth-work
 cd ~/planes/auth-work
@@ -218,7 +212,7 @@ bp destroy
 
 - [Set up per-project scripts](./per-project-scripts.md) — make step 2 leave you
   with a worktree that is ready to use
-- [Adopt an existing checkout](./adopt-an-existing-checkout.md) — use a
-  repository you already have
+- [Use an existing checkout](./use-an-existing-checkout.md) — put a repository you
+  already have in a plane
 - [Recover a plane that broke](./recover-a-broken-plane.md) — when one of these
   steps does not go to plan

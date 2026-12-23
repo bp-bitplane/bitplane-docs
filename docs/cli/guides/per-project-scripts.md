@@ -5,14 +5,6 @@ sidebar_label: Per-project scripts
 
 # Set up per-project scripts
 
-:::not-implemented
-
-Scripts do not run yet, and neither [`bp run`](../reference/plane/run.md) nor
-[`bp project show`](../reference/project/show.md) exists. `--no-scripts` is not
-accepted anywhere. This guide is what is being built.
-
-:::
-
 A fresh worktree is a checkout and nothing else. No `node_modules`, no symlink
 to your local tooling, no `.env`. Scripts are how a project makes its worktrees
 usable on arrival, and how it cleans up on the way out.
@@ -42,9 +34,8 @@ post_worktree_create = true
 That is it. The next `bp create @api …` runs `pnpm i && pnpm build` in the new
 worktree.
 
-**The file is yours.** bitplane rewrites `name` and `[source]` when you rename a
-project and never touches `[scripts]`, so nothing you write here moves. And
-because the file lives in your own data directory rather than in the repository,
+**The file is yours.** bitplane writes it once, when you add the project, and
+never touches `[scripts]`, so nothing you write here moves. And because the file lives in your own data directory rather than in the repository,
 running what it says needs no more trust than a shell alias does — which is why
 declaring scripts inside the repository is out of scope rather than merely
 unbuilt.
@@ -190,7 +181,7 @@ tomorrow.
 There is no built-in for this, deliberately: silently copying a gitignored
 `.env` into a new directory is bitplane acting unbidden, and `.env` is exactly
 where a surprise copy is a security event. Write it yourself, from a file you
-keep in the project directory:
+keep in the project root:
 
 ```toml
 [scripts.seed-env]
@@ -198,9 +189,8 @@ shell = 'cp "$BITPLANE_PROJECT_DIR/env.template" .env'
 post_worktree_create = true
 ```
 
-`BITPLANE_PROJECT_DIR` works for owned and adopted projects alike, which the
-source repository would not — an owned one is bare and has no working tree to
-copy from.
+The source repository is no place to copy from: an owned project's is bare and
+has no working tree.
 
 ## Ship an executable with the project
 
@@ -225,27 +215,16 @@ is a file on `PATH`, the other a declaration you run by name.
 ## Check what you wrote
 
 ```sh
-bp project show @api
+bp project list
 ```
 
 ```
-@api  owned
-  source     git@gitlab.com:acme/api.git
-  ...
-
-scripts
-  link-tooling  ln -s ../../.tooling .tooling                post_worktree_create
-  install       pnpm i && pnpm build                         post_worktree_create
-  stop-stack    docker compose down --remove-orphans         pre_worktree_remove
-  reset-db      pnpm db:reset && seed-fixtures
-
-post_worktree_create   link-tooling, install
-pre_worktree_remove    stop-stack
+  @api   ~/.local/share/bitplane/projects/api/project.toml: unknown key "post_worktree_created" in [scripts.install]
+  @web   owned  git@gitlab.com:acme/web.git
 ```
 
-The last two lines are the point of the command: *what runs at each point, in
-what order*, which no single place in the file answers. It is also where a typo
-surfaces:
+A file that does not parse is reported in its project's row, at exit `3`.
+`bp create` and `bp run` refuse to use it:
 
 ```
 error[parse_error]: ~/.local/share/bitplane/projects/api/project.toml: unknown key "post_worktree_created" in [scripts.install]
@@ -256,6 +235,9 @@ remedy: Legal keys are argv, shell, post_worktree_create and pre_worktree_remove
 An unknown key is an error rather than a shrug, precisely so that a misspelled
 toggle fails here instead of silently never running and leaving you with a
 worktree that is subtly wrong.
+
+[`bp project show`](../reference/project/show.md), which is not built yet, will
+also print what runs at each point, in what order.
 
 ## One script per project, not per plane
 
@@ -269,5 +251,5 @@ its own work, while a script that needs serialisation cannot invent it.
 
 - [Scripts and script points](../concepts/script.md) — the concept in full
 - [`bp run`](../reference/plane/run.md) — every flag, and the eight variables
-- [`bp project show`](../reference/project/show.md) — the resolved per-point
-  sequence
+- [`bp project list`](../reference/project/list.md) — where a broken
+  `project.toml` shows up

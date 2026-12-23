@@ -46,7 +46,7 @@ invocations. Everything else `doctor` does is filesystem-only.
 | sweep | what it finds | needs `--sweep-source-repos` |
 | --- | --- | --- |
 | plane directories holding `.bitplane/` but no `plane.toml` | the window between the `mkdir` that claims a plane and the first write into it | no |
-| project directories holding `repo.git` but no `project.toml` | a `bp project add` that was interrupted. The objects were kept; a retry reuses them | no |
+| project roots holding `repo.git` but no `project.toml` | a `bp project add` that was interrupted. The objects were kept; a retry reuses them | no |
 | worktrees the source repos know about that no plane names | orphans left by an interrupted `create` whose file never landed | yes |
 | source-repo branches with no worktree and no plane | a branch someone switched away from before `bp destroy` ran | yes |
 

@@ -21,6 +21,10 @@ plane id, and renaming the plane is moving the directory. No index anywhere
 lists your planes; `bp list` finds them by looking in `~/planes` for directories
 with a `plane.toml` in them.
 
+A plane lives on one [host](../../architecture/hosts-and-planes.md), and bitplane
+keeps no state about a host anywhere except on that host. To learn what planes
+another machine has, ask that machine.
+
 Multi-repo is the normal case, not a feature. A plane holding one worktree is
 perfectly legal — it is just the smallest plane.
 
@@ -112,8 +116,9 @@ an id starting with `bp-`, which keeps the signal reliable. Chosen ids are
 lowercase, `[a-z0-9][a-z0-9._-]*`, 64 characters at most — lowercase only so two
 ids can never collide on a case-insensitive filesystem.
 
-A wall of `bp-a3f9c2e1` directories is unnavigable, so
-[`bp rename`](../reference/plane/rename.md) exists and renaming is expected.
+A wall of `bp-a3f9c2e1` directories is unnavigable, so renaming is expected.
+The command for it, [`bp rename`](../reference/plane/rename.md), is not built
+yet; until it is, choose the name up front with `--id`.
 The consequence is the thing to remember: **a plane id is not safe to store.**
 Nothing outside bitplane should write one down and expect it to resolve later —
 there is no alias to a former id, and worse, the old id may since have been
@@ -143,7 +148,7 @@ positional slot meaning a member, a branch, a script or a project.
 | [`bp create`](../reference/plane/create.md) | make a plane and its worktrees |
 | [`bp add`](../reference/plane/add.md) · [`bp rm`](../reference/plane/rm.md) | put a member in, take one out |
 | [`bp status`](../reference/plane/status.md) · [`bp show`](../reference/plane/show.md) · [`bp list`](../reference/plane/list.md) | look, without changing anything |
-| [`bp rename`](../reference/plane/rename.md) · [`bp repair`](../reference/plane/repair.md) | move it, or reconnect it after a move |
+| [`bp rename`](../reference/plane/rename.md) · [`bp repair`](../reference/plane/repair.md) | move it, or reconnect it after a move (*not built yet*) |
 | [`bp destroy`](../reference/plane/destroy.md) | take the whole thing away |
 
 `create` is the only one that is **all-or-nothing**: it either builds a whole

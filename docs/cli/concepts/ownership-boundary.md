@@ -10,7 +10,10 @@ One sentence decides what bitplane is:
 > **bitplane owns a worktree's existence and its location. You own its contents
 > and its `HEAD`.**
 
-bitplane makes a worktree, moves it, repairs git's record of it, and removes it.
+bitplane makes a worktree and removes it. Moving one and repairing git's record of
+it are its job too, but the commands for that,
+[`bp rename`](../reference/plane/rename.md) and
+[`bp repair`](../reference/plane/repair.md), are not built yet.
 Between the making and the removing, the directory is yours. It will **never**
 commit, push, stash, check out, merge, rebase or reset in there — not helpfully,
 not on request, not with a flag.
@@ -117,7 +120,8 @@ branch is merged into its base"* and *"the branch is gone on the remote"* are
 use git — plenty of people keep a branch alive after merge, and plenty of forges
 delete branches on merge whether you were finished or not.
 
-The signals bitplane is willing to act on are only things it owns: the worktree
+Nothing destroys planes automatically today. The only signals bitplane would ever
+act on are things it owns: the worktree
 directory is missing, git says `prunable`, the source repository is gone, the
 plane never finished being created, nothing has touched it in N days. Every one
 of those is about the *existence* of something bitplane made.
@@ -131,16 +135,16 @@ The boundary hardens at the edge of a repository bitplane did not build. In an
 [adopted project](./project.md#adopted) or an
 [ad-hoc member](./member.md#ad-hoc-members), bitplane:
 
-- writes **no** config;
-- creates and deletes **no** branches — a worktree goes, no ref is touched;
+- sets **no** config of its own;
+- creates a branch only when you ask for a worktree on a new one, and deletes
+  **none** — a worktree goes, the branch stays;
 - has nothing to fetch, because the repository has a writer already: you.
 
 It cannot tell a branch it created from one you have had for two years, because
-it recorded nothing. So it touches none of them. The single mark it leaves is
-git's own administrative record of a worktree, inside your repository's `.git/`,
-and destroying the plane that owns it removes it.
-[`bp doctor --footprint`](../reference/plane/doctor.md#--footprint) lists every
-one of them.
+it recorded nothing. So it removes none of them, and a branch made for a plane
+outlives it, along with the upstream git may have set for it in your
+`.git/config`. Git's own administrative record of the worktree, also inside
+`.git/`, does go when you destroy the plane that owns it.
 
 ## Two more edges
 

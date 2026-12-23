@@ -44,11 +44,11 @@ There is no `--waive`. The one refusal this command raises cannot be waived.
 
 1. Scan the planes directory for planes holding this project. If any do,
    **refuse**.
-2. Delete the project directory.
+2. Delete the project root.
 3. **Prune the intermediate directories it lived under, bottom-up**, stopping at
    the first one that is not empty.
 
-For an **adopted** project, step 2 deletes the project directory only. Your
+For an **adopted** project, step 2 deletes the project root only. Your
 checkout is untouched — `bp` never owned it.
 
 ## Pruning the tree a nested name left behind

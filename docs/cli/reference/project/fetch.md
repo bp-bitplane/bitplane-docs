@@ -91,14 +91,14 @@ error.
 $ bp project fetch
 ```
 ```
-  @api        failed: could not fetch origin: Connection refused
-  @bitplane   -         nothing to fetch (adopted)
-  @codestyle  fetched   up to date
+  @api        failed   git fetch --quiet exited 128: ssh: connect to host gitlab.com port 22: Connection refused
+  @bitplane   -        nothing to fetch (adopted)
+  @codestyle  fetched  up to date
 ```
 ```
 error[fetch_failed]: 1 of 2 fetchable projects could not be fetched
 
-  @api  could not fetch origin: Connection refused
+  @api  git fetch --quiet exited 128: ssh: connect to host gitlab.com port 22: Connection refused
 ```
 
 The count is over the projects there was something to fetch **for**. An adopted
