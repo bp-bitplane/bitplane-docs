@@ -28,6 +28,7 @@ export default {
         "architecture/hosts-and-planes",
         "architecture/sessions",
         "architecture/gateways-and-routing",
+        "architecture/authentication",
         { type: "link", label: "Protocol", href: "https://protocol.bitplane.cloud" },
       ],
     },

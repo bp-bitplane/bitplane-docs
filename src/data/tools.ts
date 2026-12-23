@@ -37,12 +37,12 @@ export const TOOLS = {
   gateway: {
     name: "gateway",
     icon: "gateway",
-    bin: "bpg",
+    bin: "bpg-server",
     pitch: "Reach your hosts and their sessions by host id.",
     description:
-      "A gateway keeps a list of hosts, reaches each over ssh, sets up bp and sessiond there, and routes clients to the right session daemon.",
-    status: "not-yet",
-    statusNote: "In development; not usable yet.",
+      "A gateway keeps a list of hosts, runs the daemon on its own machine, reaches other hosts over ssh, and routes clients to the right daemon.",
+    status: "preview",
+    statusNote: "Ships inside the Command Center; no standalone release yet.",
   },
 } satisfies Record<string, Tool>;
 
