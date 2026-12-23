@@ -1,0 +1,22 @@
+.protocol {
+  margin-top: 3rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--bp-plane-border);
+  border-radius: var(--ifm-card-border-radius);
+  background: var(--bp-plane-bg);
+}
+.title {
+  margin-bottom: 0.15rem;
+  font-weight: 600;
+}
+.note {
+  margin-bottom: 0.5rem;
+  font-size: 0.9rem;
+  color: var(--ifm-color-emphasis-700);
+}
+.links {
+  font-weight: 600;
+}
+.links > :last-child {
+  margin-bottom: 0;
+}

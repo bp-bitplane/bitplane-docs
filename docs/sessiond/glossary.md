@@ -6,7 +6,7 @@ Terms that belong to the daemon's own operation. They build on the [protocol's g
 
 The name that keeps several daemons apart under one account, each a host with its own sessions, jobs and settings; it is `local` unless chosen. It stays the same across restarts and updates, and is separate from the [host id](https://protocol.bitplane.cloud/reference/glossary) a gateway uses.
 
-_Avoid_: Host name, profile, namespace, instance (alone)
+_Avoid_: Host name, profile, namespace
 
 ### Restore
 

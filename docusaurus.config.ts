@@ -49,7 +49,7 @@ const config: Config = {
           numberPrefixParser: false,
           editUrl: ({ docPath }) => `${GITHUB}/bitplane-docs/edit/main/docs/${docPath}`,
           admonitions: {
-            keywords: ["implemented", "in-progress", "not-implemented"],
+            keywords: ["implemented", "in-progress", "not-implemented", "protocol"],
             extendDefaults: true,
           },
         },
