@@ -31,6 +31,6 @@ The new version then does a **handover**:
 2. The new one starts, and takes over the saved sessions and jobs.
 3. It restores the sessions as [fresh processes](./sessions.md#restore).
 
-The settings file belongs to the instance, not to a version, so it stays as it is. An update never replaces a newer daemon with an older one.
+The settings file belongs to the instance, not to a version, so it stays as it is. `restart --update` never replaces a newer daemon with an older one. A gateway always starts its own daemon version, so going back to an older gateway or Command Center also brings back its older local daemon.
 
 [Restart and update the daemon](../guides/restart-and-update.md) has the commands.

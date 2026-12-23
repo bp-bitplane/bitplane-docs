@@ -160,6 +160,9 @@ case — it holds application-owned data you never need to open — so it goes w
 such data goes. `XDG_DATA_HOME` falls back to `~/.local/share` on macOS as well
 as Linux.
 
+Keep both on a local disk. `bp` protects them with file locks, which are not
+reliable on NFS.
+
 Both are configurable, by flag, by environment variable or by a config file, in
 that precedence. That is documented once, on
 [Global flags and directories](./reference/global-flags.md#directory-resolution).

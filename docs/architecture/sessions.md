@@ -39,7 +39,7 @@ The daemon saves its sessions, so they come back after a restart, an update, a c
 - An agent terminal that was running starts its agent again and resumes the linked conversation. A turn in progress is cut off.
 - An agent terminal that had exited stays exited, and you can still resume it.
 
-A **daemon update** is a restart into a newer version. It happens only when you ask for it.
+A **daemon update** is a restart into a newer version. It happens when you ask for it, or, for the daemon a gateway runs on its own machine, when you update the gateway or the Command Center.
 
 Each running daemon process is a **daemon instance**. A client that reconnects can tell from the instance whether it lost only the connection or the daemon restarted.
 
