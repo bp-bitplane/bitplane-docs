@@ -88,6 +88,18 @@ const sessiondSections: Sections = {
   ]),
 };
 
+const gatewaySections: Sections = {
+  concepts: pages("gateway/concepts", ["hosts", "what-keeps-running", "connections"]),
+  guides: pages("gateway/guides", [
+    "add-a-user-run-host",
+    "run-the-gateway-yourself",
+    "add-a-gateway-run-host",
+    "restart-and-update",
+    "fix-a-host-error",
+  ]),
+  reference: pages("gateway/reference", ["bpg-server", "config", "files"]),
+};
+
 export default {
   docs: [
     {
@@ -112,5 +124,5 @@ export default {
   ],
   cli: toolSidebar("cli", cliSections, ["cli/install"]),
   sessiond: toolSidebar("sessiond", sessiondSections),
-  gateway: toolSidebar("gateway"),
+  gateway: toolSidebar("gateway", gatewaySections),
 } satisfies SidebarsConfig;

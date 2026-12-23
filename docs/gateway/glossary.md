@@ -1,4 +1,8 @@
-# gateway glossary
+---
+title: Gateway glossary
+---
+
+# Gateway glossary
 
 Terms that belong to the gateway. They build on the [protocol's glossary](https://protocol.bitplane.cloud/reference/glossary), which defines **gateway**, **host**, **host id**, **daemon** and the other core terms.
 
