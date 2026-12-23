@@ -71,7 +71,7 @@ const config: Config = {
           position: "left",
           className: "tools-menu",
           items: [
-            { to: "/tools/cli", html: toolItem("terminal", "cli", "Planes of git worktrees") },
+            { to: "/tools/cli", html: toolItem("terminal", "CLI", "Planes of git worktrees") },
             {
               to: "/tools/sessiond",
               html: toolItem("sessions", "sessiond", "Sessions that outlive the client"),

@@ -1,9 +1,9 @@
 ---
-title: cli
+title: CLI
 sidebar_label: Overview
 ---
 
-# cli
+# CLI
 
 A change rarely stops at one repository. The API needs a field, the web client
 needs to read it, the docs need to say so — three repositories, three branches

@@ -1,4 +1,4 @@
-# cli glossary
+# CLI glossary
 
 Terms that belong to `bp`. They build on the [protocol's glossary](https://protocol.bitplane.cloud/reference/glossary), which defines **plane**, **plane root**, **plane id**, **planes directory**, **member**, **project**, **draft** and the other core terms.
 
@@ -132,7 +132,7 @@ Git's word for a worktree whose directory is gone; never said of a branch.
 
 ### bp
 
-The command the bitplane cli installs on `PATH`.
+The command the bitplane CLI installs on `PATH`.
 
 _Avoid_: bitplane (when meaning the command)
 

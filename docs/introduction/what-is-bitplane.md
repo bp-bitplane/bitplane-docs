@@ -11,7 +11,7 @@ It is a set of small tools, each with one job:
 
 | Tool | Command | What it does |
 | --- | --- | --- |
-| [cli](/tools/cli) | `bp` | Creates and removes **planes**: named sets of git worktrees, one per project, in one directory |
+| [CLI](/tools/cli) | `bp` | Creates and removes **planes**: named sets of git worktrees, one per project, in one directory |
 | [sessiond](/tools/sessiond) | `bitplane-sessiond` | The **daemon**: runs shells and agents on a host and keeps them alive when clients disconnect |
 | [gateway](/tools/gateway) | `bpg-server` | Gives clients one endpoint for many hosts, local or over ssh |
 

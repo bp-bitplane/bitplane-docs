@@ -1,6 +1,6 @@
 # bitplane-docs
 
-The bitplane website and documentation at [bitplane.cloud](https://bitplane.cloud): the landing page and the docs for every bitplane tool (cli, gateway, sessiond).
+The bitplane website and documentation at [bitplane.cloud](https://bitplane.cloud): the landing page and the docs for every bitplane tool (CLI, gateway, sessiond).
 
 Pages are plain Markdown in `docs/`; the repo root is the Docusaurus project.
 
