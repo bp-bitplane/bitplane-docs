@@ -15,7 +15,7 @@ export type Tool = {
 
 export const TOOLS = {
   cli: {
-    name: "cli",
+    name: "CLI",
     icon: "terminal",
     bin: "bp",
     pitch: "Named sets of git worktrees that share one lifecycle.",

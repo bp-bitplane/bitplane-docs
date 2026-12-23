@@ -6,7 +6,7 @@ Each term is defined in one place.
 
 **A tool's own terms** are in its docs:
 
-- [cli glossary](../cli/glossary.md): project sources, scripts, waivers, and how `bp` keeps its state
+- [CLI glossary](../cli/glossary.md): project sources, scripts, waivers, and how `bp` keeps its state
 - [sessiond glossary](../sessiond/glossary.md): instance names, restore and handover
 - [gateway glossary](../gateway/glossary.md): kinds of gateway, host lists and connections
 

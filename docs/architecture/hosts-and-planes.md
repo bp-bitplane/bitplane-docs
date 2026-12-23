@@ -33,4 +33,4 @@ A directory in the planes directory without a `plane.toml` is a **draft**. Clien
 
 Planes and sessions are linked loosely. A session records which plane it was opened in, but the daemon never closes a session because its plane went away.
 
-[The cli docs](../cli/index.md) cover planes, projects and scripts in detail.
+[The CLI docs](../cli/index.md) cover planes, projects and scripts in detail.
