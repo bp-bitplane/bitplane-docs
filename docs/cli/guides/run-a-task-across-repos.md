@@ -82,7 +82,7 @@ cd ~/planes/auth-work
 
 Three ordinary git checkouts, in `acme/api`, `acme/web` and `acme/docs`. Nothing
 about them is special — commit, rebase, switch branches, run your editor over
-the whole plane directory at once. bitplane is not watching, and
+the whole plane root at once. bitplane is not watching, and
 [none of it counts as drift](../concepts/ownership-boundary.md#working-in-a-plane-is-not-drift).
 
 What the plane buys you is asking about all three at once:
@@ -162,8 +162,8 @@ everything in its `refs/heads/*` is a branch a plane put there. In an
 worktree goes and no ref is touched — bitplane owns nothing in a repository you
 brought.
 
-Everything else in the plane directory — your notes file, your scratch space —
-goes with the directory. The plane directory is yours between `create` and
+Everything else in the plane root — your notes file, your scratch space —
+goes with the directory. The plane root is yours between `create` and
 `destroy`, and `destroy` is the end of that.
 
 ### When it refuses

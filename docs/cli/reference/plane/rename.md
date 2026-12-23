@@ -43,7 +43,7 @@ Plus the [global flags](../global-flags.md#global-flags).
 
 ## What it does
 
-1. `mv` the plane directory — a single atomic `rename(2)`, so the plane is never
+1. `mv` the plane root — a single atomic `rename(2)`, so the plane is never
    findable under neither name.
 2. `git worktree repair` per source repo, taking every new path in one
    invocation.

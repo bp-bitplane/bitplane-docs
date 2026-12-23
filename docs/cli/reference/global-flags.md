@@ -19,8 +19,8 @@ on the individual command pages; they link back to it.
 
 | flag | value | what it does |
 | --- | --- | --- |
-| `--planes-dir <path>` | a directory | Where plane directories live for this invocation. |
-| `--projects-dir <path>` | a directory | Where project directories live for this invocation. |
+| `--planes-dir <path>` | a directory | Where plane roots live for this invocation. |
+| `--projects-dir <path>` | a directory | Where project roots live for this invocation. |
 | `--config <path>` | a file | The config file to read instead of the default. |
 | `--json` | — | Render machine output instead of human output — the response on stdout, a failure on stderr. See [`--json`](#--json) below. |
 | `-h`, `--help` | — | Print help for the command and exit `0`. |
@@ -114,7 +114,7 @@ indented row per member, in `plane.toml` order:
 | member | `@name` for a project, the absolute repo path for an ad-hoc member |
 | branch | the branch the worktree is on, or `-` where there is none to report |
 | outcome | one of the words below |
-| path | the worktree's path relative to the plane directory |
+| path | the worktree's path relative to the plane root |
 
 The outcome word is one of:
 

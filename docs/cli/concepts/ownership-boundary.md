@@ -45,7 +45,7 @@ exit `0` without comment:
 - switching a worktree to a different branch
 - detaching `HEAD`
 - an interrupted rebase or merge sitting in the worktree
-- your own scratch files anywhere in the plane directory
+- your own scratch files anywhere in the plane root
 
 There is nothing to "reconcile", because nothing was recorded that could
 disagree with reality. A plane file carries no branch and no status, so a member

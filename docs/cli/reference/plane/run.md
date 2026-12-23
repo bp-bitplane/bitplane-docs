@@ -90,7 +90,7 @@ remedy for a failed script points you at that log, so a retry must not be what
 destroys it.
 
 `bp` never cleans these logs up. [`bp destroy`](./destroy.md) removes them with
-the plane directory.
+the plane root.
 
 ### Environment
 
@@ -104,7 +104,7 @@ Eight variables, on top of everything you already had:
 | `BITPLANE_SOURCE_REPO` | `repo.git` when the project is owned, your checkout when it is adopted |
 | `BITPLANE_WORKTREE` | the worktree path — the same as the working directory |
 | `BITPLANE_BRANCH` | the **live** `HEAD`. **Unset** when detached |
-| `BITPLANE_PLANE_DIR` | the plane directory |
+| `BITPLANE_PLANE_DIR` | the plane root |
 | `BITPLANE_PLANE_ID` | the plane id |
 
 `BITPLANE_BRANCH` is unset rather than set to a sha when `HEAD` is detached, so

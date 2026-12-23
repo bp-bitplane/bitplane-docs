@@ -196,7 +196,7 @@ remedy: Upgrade git to 2.36 or newer.
 ### A member fails partway through
 
 Exit `1`. Scheduling stops, every worktree this run created is unwound, the
-plane directory is removed, and the rows ride inside the error.
+plane root is removed, and the rows ride inside the error.
 
 ```
 $ bp create @api @web @docs -b feat-login
@@ -216,7 +216,7 @@ before the first one can fail and there is nothing left to skip.
 
 A forge that will not answer never gets this far: the fetch runs **before** the
 claim, so it fails as [`fetch_failed`](../refusals-and-waivers.md#typed-failures)
-with no plane directory to clear up.
+with no plane root to clear up.
 
 `@api` succeeded and is not in `problems`; it was unwound with the rest. The
 unwind passes git's force flag unconditionally, which is safe **only** here: by

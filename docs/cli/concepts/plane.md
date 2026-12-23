@@ -16,7 +16,7 @@ plane is one directory:
   .bitplane/         bitplane's own files for this plane
 ```
 
-That directory is the plane. Its **name is its identity** — `auth-work` is the
+That directory, the **plane root**, is the plane. Its **name is its identity** — `auth-work` is the
 plane id, and renaming the plane is moving the directory. No index anywhere
 lists your planes; `bp list` finds them by looking in `~/planes` for directories
 with a `plane.toml` in them.
@@ -72,7 +72,7 @@ command depend on what you did in an unrelated worktree last week.
 
 ## The plane file
 
-`plane.toml`, at the root of the plane directory — one per plane, not one per
+`plane.toml`, in the plane root — one per plane, not one per
 worktree.
 
 ```toml
@@ -86,7 +86,7 @@ id = "auth-work"
 ```
 
 Three keys, and that is the whole format. `[members]` is keyed by where the
-worktree is, relative to the plane directory; each value says what it is a
+worktree is, relative to the plane root; each value says what it is a
 worktree **of** — `@name` for a [project](./project.md), an absolute path for an
 [ad-hoc member](./member.md#ad-hoc-members).
 
@@ -96,7 +96,7 @@ whether a worktree still exists. No host, no timestamps, no "last known good".
 Every candidate field was either something git or the filesystem already stored,
 or something that would have made reading a plane *write* to it.
 
-It lives at the plane directory root, outside every repository in the plane, so
+It lives in the plane root, outside every repository in the plane, so
 it can never be committed by accident and needs no ignore rules anywhere.
 
 `.bitplane/` beside it is reserved for bitplane's own per-plane files — script

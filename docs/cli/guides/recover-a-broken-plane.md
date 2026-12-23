@@ -70,7 +70,7 @@ There is no "finish the half-built one". The window a `create` can die in holds
 only cheap, discardable work by design — the fetch and the scripts are
 deliberately outside it — so discarding and re-running *is* the repair.
 
-## You moved the plane directory with `mv`
+## You moved the plane root with `mv`
 
 ```sh
 mv ~/planes/bp-a3f9c2e1 ~/planes/auth-work     # don't
@@ -101,7 +101,7 @@ mv acme/www acme/web     # don't
 
 `bp` looks for the worktree only at the path in `plane.toml`. Once it has moved,
 `bp destroy` can't see uncommitted or untracked files in it, so it deletes them
-with the plane directory **without refusing**.
+with the plane root **without refusing**.
 
 :::
 
