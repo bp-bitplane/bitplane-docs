@@ -1,4 +1,5 @@
 import DefaultAdmonitionTypes from "@theme-original/Admonition/Types";
+import AdmonitionTypeProtocol from "./Type/Protocol";
 import {
   AdmonitionTypeImplemented,
   AdmonitionTypeInProgress,
@@ -11,4 +12,5 @@ export default {
   implemented: AdmonitionTypeImplemented,
   "in-progress": AdmonitionTypeInProgress,
   "not-implemented": AdmonitionTypeNotImplemented,
+  protocol: AdmonitionTypeProtocol,
 };

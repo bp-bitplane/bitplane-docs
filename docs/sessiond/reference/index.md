@@ -1,8 +1,10 @@
----
----
-
 # Reference
 
-:::note[Draft]
-Placeholder page. Content lands only after it is audited against current behaviour.
-:::
+Every page starts with its status: whether what it describes works today.
+
+- [Commands](./commands.md): what `bitplane-sessiond` can do from a terminal, and its exit codes
+- [`settings.toml`](./settings.md): every key, and what happens when one is wrong
+- [Environment variables](./environment-variables.md): the ones it reads, and the ones it sets in sessions
+- [Files and directories](./files.md): where it keeps its state, socket and log
+
+The methods and events clients use are in the [protocol's reference](https://protocol.bitplane.cloud).

@@ -65,6 +65,29 @@ const cliSections: Sections = {
   ],
 };
 
+const sessiondSections: Sections = {
+  concepts: pages("sessiond/concepts", [
+    "sessions",
+    "agents",
+    "environment",
+    "instances",
+    "planes-and-jobs",
+    "files-and-git",
+  ]),
+  guides: pages("sessiond/guides", [
+    "set-the-environment",
+    "run-as-a-service",
+    "restart-and-update",
+    "second-instance",
+  ]),
+  reference: pages("sessiond/reference", [
+    "commands",
+    "settings",
+    "environment-variables",
+    "files",
+  ]),
+};
+
 export default {
   docs: [
     {
@@ -88,6 +111,6 @@ export default {
     },
   ],
   cli: toolSidebar("cli", cliSections, ["cli/install"]),
-  sessiond: toolSidebar("sessiond"),
+  sessiond: toolSidebar("sessiond", sessiondSections),
   gateway: toolSidebar("gateway"),
 } satisfies SidebarsConfig;

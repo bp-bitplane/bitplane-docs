@@ -106,7 +106,7 @@ Put `bitplane-sessiond` on the `PATH` that a non-interactive ssh command sees, a
 bitplane-sessiond serve
 ```
 
-Keep it running with whatever you use for long-lived processes, such as a systemd user service. As with the gateway, a user service needs `loginctl enable-linger` to survive logging out.
+To start it at login and keep it running, [run it as a service](../sessiond/guides/run-as-a-service.md).
 
 **On the gateway's machine**, add the host to the gateway's config, `~/.bitplane/gateway/config.toml`. The gateway writes this file the first time it starts.
 

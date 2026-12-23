@@ -43,4 +43,8 @@ A **daemon update** is a restart into a newer version. It happens only when you 
 
 Each running daemon process is a **daemon instance**. A client that reconnects can tell from the instance whether it lost only the connection or the daemon restarted.
 
-The protocol's [Sessions and attachments](https://protocol.bitplane.cloud/session) and [Agents](https://protocol.bitplane.cloud/agent) pages have the exact rules.
+:::protocol
+
+[Sessions and attachments](https://protocol.bitplane.cloud/session) · [Agents](https://protocol.bitplane.cloud/agent)
+
+:::

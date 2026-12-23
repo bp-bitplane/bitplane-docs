@@ -9,3 +9,13 @@ pnpm install
 pnpm start   # dev server
 pnpm check   # typecheck, lint and build, as CI runs it
 ```
+
+To link a page to the protocol, end it with a `:::protocol` box:
+
+```md
+:::protocol
+
+[Files](https://protocol.bitplane.cloud/fs) · [Git](https://protocol.bitplane.cloud/git)
+
+:::
+```
