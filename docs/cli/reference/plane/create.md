@@ -288,9 +288,10 @@ In this order, and the order is the design:
    `mkdir <plane-dir>/.bitplane/` instead.
 2. `.bitplane/incomplete` — the latch, written before anything else.
 3. `plane.toml` — the membership.
-4. one `git worktree add` per member — **the abort window**.
-5. the latch is unlinked — the point of no return.
-6. `post_worktree_create` scripts.
+4. `AGENTS.md` — see [below](#agentsmd).
+5. one `git worktree add` per member — **the abort window**.
+6. the latch is unlinked — the point of no return.
+7. `post_worktree_create` scripts.
 
 Everything expensive or side-effect-bearing is outside the window. The fetch
 writes the source repo, not the plane, so a retry finds it warm; scripts run
@@ -299,6 +300,19 @@ after the latch clears. That is what makes discarding cheap.
 The latch says one thing nothing else can: **this plane never worked**, as
 opposed to having worked and since lost a worktree. It is diagnostic only —
 nothing parses its contents — and only `create` ever writes it.
+
+### `AGENTS.md`
+
+`create` writes an `AGENTS.md` into the plane root. It tells a coding agent that
+it is inside a plane, which `bp` commands to look at, and to read each member's
+own `AGENTS.md`. The text is the same for every plane.
+
+It is written once, and is [yours from then on](../../concepts/ownership-boundary.md#the-planes-agentsmd):
+edit it or delete it. `create` skips it if there is an `AGENTS.md` already, and a
+plane made by an older `bp` does not get one.
+
+To make planes without it, set
+[`BITPLANE_AGENTS_MD`](../global-flags.md#environment-variables) to `0` or `false`.
 
 ## See also
 

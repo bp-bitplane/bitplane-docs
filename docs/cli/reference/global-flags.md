@@ -163,13 +163,14 @@ waiver named.
 
 ## Environment variables
 
-`bp` reads three:
+`bp` reads four:
 
 | variable | what it sets |
 | --- | --- |
 | `BITPLANE_PLANES_DIR` | the planes directory |
 | `BITPLANE_PROJECTS_DIR` | the projects directory |
 | `BITPLANE_CONFIG` | the config file |
+| `BITPLANE_AGENTS_MD` | whether `bp create` writes an [`AGENTS.md`](./plane/create.md#agentsmd): `0` or `false` turns it off; unset or any other value leaves it on |
 
 It **writes** eight more into every script it runs, and reads none of them back.
 Those are documented on [`bp run`](./plane/run.md#environment).
