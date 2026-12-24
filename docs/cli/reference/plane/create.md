@@ -308,8 +308,7 @@ it is inside a plane, which `bp` commands to look at, and to read each member's
 own `AGENTS.md`. The text is the same for every plane.
 
 It is written once, and is [yours from then on](../../concepts/ownership-boundary.md#the-planes-agentsmd):
-edit it or delete it. `create` skips it if there is an `AGENTS.md` already, and a
-plane made by an older `bp` does not get one.
+edit it or delete it. A plane made by an older `bp` does not get one.
 
 To make planes without it, set
 [`BITPLANE_AGENTS_MD`](../global-flags.md#environment-variables) to `0` or `false`.
