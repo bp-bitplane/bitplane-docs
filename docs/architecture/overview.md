@@ -82,6 +82,13 @@ You can use both at once: the Command Center keeps its own local gateway and con
 | The host list | The gateway's config file | Everything, until you edit it |
 | Anything a client adds, such as an app's tabs and layout | The client | Up to the client |
 
+## Principles
+
+- **Each tool is useful by itself.** You can run `bp` without a daemon, or a daemon and gateway without the Command Center.
+- **Tools talk through documented interfaces**: `bp`'s command line and JSON output, and the protocol. The protocol's own package holds only definitions, no logic.
+- **Company features stay out of the core.** Single sign-on, quotas and audit logs belong in a gateway plugin or in [your own gateway](#one-protocol-on-every-hop).
+- **Hosts run macOS or Linux.** Windows terminals work differently enough to be a project of their own, so on Windows, [use WSL2](../introduction/install.md).
+
 ## Next
 
 - [Hosts and planes](./hosts-and-planes.md)
