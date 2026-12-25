@@ -37,13 +37,14 @@ It has no other commands. Hosts are set in [`config.toml`](./config.md), and eve
 | `/ws` | The gateway connection |
 | `/ws/hosts/<host id>` | A host connection |
 
-Both are plain WebSockets, without TLS. An unknown host id gets HTTP 404, and a request with an `Origin` header gets 403.
+Both are plain WebSockets, without TLS. An unknown host id gets HTTP 404, and a request whose `Origin` header isn't in [`allowed_origins`](./config.md#allowed_origins) gets 403.
 
 ## Environment variables
 
 | Variable | Meaning |
 | --- | --- |
 | `BITPLANE_HOME_DIR` | Keep [`.bitplane`](./files.md) here instead of in `$HOME`. Gateway-run hosts use it too, unless they set `home_dir`. Must be an absolute path, or it is ignored |
+| `BPG_ALLOWED_ORIGINS` | Web pages that may connect, as comma-separated URLs. When it lists any, it replaces the config's [`allowed_origins`](./config.md#allowed_origins). One that isn't a URL with a host stops the gateway with exit code `1` |
 | `RUST_LOG` | How much to log; `info` by default |
 
 ## Exit codes

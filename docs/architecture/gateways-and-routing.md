@@ -25,7 +25,7 @@ A client opens two kinds of connection:
 
 When a host connection drops, nothing on the host stops. The client reconnects and attaches again.
 
-The gateway refuses connections from web pages, so a client can't run in a browser yet.
+The gateway serves web pages only from the origins its config allows, so a client can run in a browser once its page's origin is listed.
 
 ## Two kinds of host
 
