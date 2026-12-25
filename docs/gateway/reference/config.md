@@ -14,6 +14,7 @@ The gateway's config is `~/.bitplane/gateway/config.toml`, or `$BITPLANE_HOME_DI
 
 ```toml
 listen = "127.0.0.1:7420"
+allowed_origins = ["http://localhost:5173"]
 
 # A daemon on this machine, run by the gateway
 [hosts.local]
@@ -35,6 +36,18 @@ The address to listen on, as `host:port`. The default is `127.0.0.1:7420`. The [
 :::warning
 
 There is [no authentication yet](../../architecture/authentication.md). On any address other than the machine's own `127.0.0.1`, everyone who can reach the port controls all your hosts.
+
+:::
+
+## `allowed_origins`
+
+The web pages that may connect, as a list of URLs. Only each URL's scheme, host and port count, so `"http://localhost:5173/app"` allows the page origin `http://localhost:5173`. A browser always sends a page's origin in the `Origin` header, and the gateway refuses every other origin with HTTP 403. Requests without an `Origin`, from `bp`, the Command Center app or a script, are always served. The default is an empty list, which refuses every web page.
+
+The [`BPG_ALLOWED_ORIGINS`](./bpg-server.md#environment-variables) variable replaces the list.
+
+:::warning
+
+This is no authentication: any program that isn't a browser can send whatever `Origin` it likes.
 
 :::
 
@@ -89,4 +102,4 @@ With a mistake in the file, the gateway doesn't start. It prints the file, the h
 bpg-server: /home/me/.bitplane/gateway/config.toml: [hosts.devbox]: missing field `destination`
 ```
 
-An unknown key is a mistake too, and so is a key that belongs to the other kind of host.
+An unknown key is a mistake too, and so is a key that belongs to the other kind of host, or an entry of `allowed_origins` that isn't a URL with a host.
