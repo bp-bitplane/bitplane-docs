@@ -11,6 +11,7 @@ plane is one directory:
 ```
 ~/planes/auth-work/
   plane.toml
+  AGENTS.md          tells coding agents they are in a plane
   acme/api/          a worktree of the api repository
   acme/web/          a worktree of the web repository
   .bitplane/         bitplane's own files for this plane

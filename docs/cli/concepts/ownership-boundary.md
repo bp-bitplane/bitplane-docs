@@ -66,6 +66,13 @@ Those, plus a file bitplane needed and could not parse, are what
 [exit `3`](../reference/exit-codes.md#3-is-a-success-and-it-is-not-about-your-work)
 means. Your filthy worktree is never one of them.
 
+## The plane's `AGENTS.md`
+
+[`bp create`](../reference/plane/create.md#agentsmd) writes an `AGENTS.md` into the
+plane root **once**. After that it is yours, like your scratch files: `bp` never
+rewrites it, and `bp add` and `bp rm` leave it alone. It goes with the plane root
+on `bp destroy`.
+
 ## Reading is allowed; writing is not
 
 [`bp status`](../reference/plane/status.md) shells out to `git status` in every
