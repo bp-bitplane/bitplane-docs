@@ -15,7 +15,3 @@ Each term is defined once. Terms the whole stack shares are in `bitplane-protoco
 ## Adding a page
 
 List it in `sidebars.ts`; a page that is missing there builds but can't be reached from the menu. `pnpm check` is what CI runs, and it fails on broken links.
-
-## Issue tracker
-
-GitHub issues across the `bp-bitplane` repos, collected on org Project #1; cross-cutting work goes in `bitplane-protocol`. See `docs/agents/issue-tracker.md` in `bitplane-protocol`: `../bitplane-protocol/` when that sibling checkout exists, or [on GitHub](https://github.com/bp-bitplane/bitplane-protocol/blob/main/docs/agents/issue-tracker.md).
