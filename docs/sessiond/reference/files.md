@@ -17,6 +17,10 @@ Everything on this page works as described.
   bin/<version>/bitplane-sessiond    daemons installed by a gateway
   sessiond/<instance>/
     settings.toml                    your settings
+    adjutant/
+      sessions.json                  the open adjutant conversations
+      <id>.jsonl                     one conversation, a record per line
+      lock                           locked while a daemon runs adjutant
     <version>/
       session/sessions.json          the saved sessions
       job/jobs.json                  the saved jobs
@@ -26,6 +30,8 @@ Everything on this page works as described.
 `~` is `$BITPLANE_HOME_DIR` when that is set.
 
 `settings.toml` is the only file here meant for editing. A new version takes over the older version's sessions and jobs and removes those two files.
+
+The `adjutant/` directory is shared by all versions. The daemon never deletes a conversation's file once a message was sent, also after it is closed, and only your OS account can read it.
 
 The log is written only when `restart`, `stdio` or `dev` started the daemon. With `serve`, it goes to stderr, so it ends up wherever your service manager or gateway puts it.
 

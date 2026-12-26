@@ -8,6 +8,12 @@ The daemon can start a coding agent in its own session, follow what it is doing,
 
 This works only in an **agent terminal**, a session a client opened for an agent. If you type `claude` in a shell session, it runs as usual, but the daemon doesn't follow or resume it.
 
+:::note
+
+The daemon can also run a conversation without a terminal. That works differently from what this page describes: see [Adjutant](./adjutant.md).
+
+:::
+
 ## How it starts Claude Code
 
 The daemon runs the first `claude` on its `PATH`, or the one named in [`settings.toml`](../reference/settings.md#agentclaude), with one extra argument:
@@ -40,7 +46,7 @@ Each agent terminal remembers one conversation to resume, its **agent link**. Re
 
 - A new conversation, such as after `/clear`, takes over the link once it has had a turn. Until then the previous one is kept, because Claude Code can't resume an empty conversation.
 - Exiting Claude Code keeps the link. Only closing the session drops it.
-- A conversation can be live in only one session at a time.
+- A conversation can be live in only one session at a time, and in none while it is open in [adjutant](./adjutant.md).
 
 Moving a conversation to the background with `/bg` takes it out of the session, so the daemon lists that agent as exited.
 

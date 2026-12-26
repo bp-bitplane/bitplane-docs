@@ -39,7 +39,7 @@ The daemon keeps the last 50 finished jobs, and up to 10,000 lines or 1 MB of ea
 
 ## Parts that can be missing
 
-The daemon is made of modules: `session`, `agent`, `fs`, `git` and `plane`. One that can't work on a host is reported to clients as unavailable, with the reason, and the rest carry on. To see them:
+The daemon is made of modules: `session`, `agent`, `fs`, `git`, `plane` and `adjutant`. One that can't work on a host is reported to clients as unavailable, with the reason, and the rest carry on. To see them:
 
 ```sh
 # Show the running daemon's modules and any that are unavailable

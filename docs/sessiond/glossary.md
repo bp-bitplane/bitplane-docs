@@ -6,6 +6,12 @@ title: Sessiond glossary
 
 Terms that belong to the daemon's own operation. They build on the [protocol's glossary](https://protocol.bitplane.cloud/reference/glossary), which defines **daemon**, **daemon instance**, **daemon restart**, **daemon update**, **module**, **session**, **attachment**, **job**, **agent**, **agent link** and the other core terms.
 
+### Adjutant
+
+The daemon's module that runs agent sessions without a terminal and passes them to clients as messages.
+
+_Avoid_: Chat, headless mode
+
 ### Instance name
 
 The name that keeps several daemons apart under one account, each a host with its own sessions, jobs and settings; it is `local` unless chosen. It stays the same across restarts and updates, and is separate from the [host id](https://protocol.bitplane.cloud/reference/glossary) a gateway uses.
