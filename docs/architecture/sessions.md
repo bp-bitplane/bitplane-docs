@@ -27,7 +27,7 @@ One agent terminal can go through several agent sessions. In Claude Code, `/clea
 
 The **agent link** is what brings a conversation back. It moves to a new agent session once that one has had a turn, because an empty conversation can't be resumed. The agent exiting doesn't clear the link, so restarting the session continues the conversation. Only closing the session does.
 
-The daemon tracks agents only in agent terminals. If you start `claude` by hand in a shell session, it runs as usual, but the daemon doesn't know its state and won't resume it.
+The daemon tracks agents in agent terminals, and those it runs itself [without a terminal](../sessiond/concepts/adjutant.md). If you start `claude` by hand in a shell session, it runs as usual, but the daemon doesn't know its state and won't resume it.
 
 Claude Code is the only agent supported today.
 

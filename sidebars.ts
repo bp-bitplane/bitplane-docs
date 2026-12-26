@@ -69,6 +69,7 @@ const sessiondSections: Sections = {
   concepts: pages("sessiond/concepts", [
     "sessions",
     "agents",
+    "adjutant",
     "environment",
     "instances",
     "planes-and-jobs",
@@ -85,6 +86,7 @@ const sessiondSections: Sections = {
     "settings",
     "environment-variables",
     "files",
+    "adjutant",
   ]),
 };
 
