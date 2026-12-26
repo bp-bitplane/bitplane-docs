@@ -48,11 +48,15 @@ Only connections that watch or are attached get them.
 | `adjutant.live` | `attachment`, `record`: a piece of text that is still being written. It has no number and isn't stored; the whole text follows in a record |
 | `adjutant.options` | `attachment`, `models`, `efforts`, `permissionModes`, `commands`: what there is to choose from |
 
+A permission mode is `{ value, label, offerWith }`: what to send, what to call it, and the approvals that can switch to it, `plan` and `edit`. Offer the modes in the order they come.
+
 A conversation has these fields:
 
 | Field | Meaning |
 | --- | --- |
 | `id`, `kind`, `agentSession`, `root`, `plane`, `createdAt` | What it is and where it runs. `plane` is left out if it has none |
+| `seq` | Its place in the order tabs were opened, counted together with terminal sessions |
+| `lastActiveAt` | When it was opened or last stopped being busy, in milliseconds |
 | `name` | The start of the first message; `null` before it |
 | `state` | `idle`, `busy` or `waiting` for an answer |
 | `background` | How many commands and sub-agents run in the background |
