@@ -37,7 +37,7 @@ The gateway tells the client why it closed a host connection: the daemon connect
 
 Anyone who can reach the address the gateway listens on, because there is [no authentication yet](../../architecture/authentication.md). By default only programs on the same machine can.
 
-A browser always sends the page's origin in an `Origin` header. The gateway serves only the pages listed in [`allowed_origins`](../reference/config.md#allowed_origins), so other web pages can't control your hosts through your browser; by default it lists none. Clients outside a browser send no `Origin` and are always served.
+A browser always sends the page's origin in an `Origin` header. The gateway serves the Command Center app's page and those listed in [`allowed_origins`](../reference/config.md#allowed_origins), so other web pages can't control your hosts through your browser; by default it lists none. Clients outside a browser send no `Origin` and are always served.
 
 :::protocol
 
