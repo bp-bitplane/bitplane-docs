@@ -41,7 +41,7 @@ There is [no authentication yet](../../architecture/authentication.md). On any a
 
 ## `allowed_origins`
 
-The web pages that may connect, as a list of URLs. Only each URL's scheme, host and port count, so `"http://localhost:5173/app"` allows the page origin `http://localhost:5173`. A browser always sends a page's origin in the `Origin` header, and the gateway refuses every other origin with HTTP 403. Requests without an `Origin`, from `bp`, the Command Center app or a script, are always served. The default is an empty list, which refuses every web page.
+The web pages that may connect, as a list of URLs. Only each URL's scheme, host and port count, so `"http://localhost:5173/app"` allows the page origin `http://localhost:5173`. A browser always sends a page's origin in the `Origin` header, and the gateway refuses every other origin with HTTP 403. The Command Center app's own page, `tauri://localhost`, is always served, and so are requests without an `Origin`, from `bp` or a script. The default is an empty list, which refuses every other web page.
 
 The [`BPG_ALLOWED_ORIGINS`](./bpg-server.md#environment-variables) variable replaces the list.
 

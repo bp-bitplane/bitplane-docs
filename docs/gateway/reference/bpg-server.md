@@ -37,7 +37,7 @@ It has no other commands. Hosts are set in [`config.toml`](./config.md), and eve
 | `/ws` | The gateway connection |
 | `/ws/hosts/<host id>` | A host connection |
 
-Both are plain WebSockets, without TLS. An unknown host id gets HTTP 404, and a request whose `Origin` header isn't in [`allowed_origins`](./config.md#allowed_origins) gets 403.
+Both are plain WebSockets, without TLS. An unknown host id gets HTTP 404, and a request whose `Origin` header is neither the Command Center app's nor in [`allowed_origins`](./config.md#allowed_origins) gets 403.
 
 ## Environment variables
 

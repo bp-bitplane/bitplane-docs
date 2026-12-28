@@ -47,7 +47,7 @@ You need:
 git clone https://github.com/bp-bitplane/bitplane-cc
 cd bitplane-cc
 pnpm install
-# Build the app into src-tauri/target/release/bundle
+# Build the app into apps/cc/src-tauri/target/release/bundle
 pnpm build
 ```
 
